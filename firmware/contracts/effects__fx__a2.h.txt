@@ -1,0 +1,11 @@
+# contracts of firmware/effects/fx/a2.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+a2_taps | 6a1a2628 | n even or a pair more room; two taps of a layer | their share added | y | never
+a2_first | ce4b042e | as a2_taps() | the layer's start: bias and input | y | never
+a2_next | ae5fb173 | the layer's sums at z | the activation, the head's share and the next layer's input | sum, v | never
+a2_dot | ec582ea1 | n a multiple of 12 | the sum of the products | nothing | never
+a2_pair | d8da665d | RT samples at x, p 0 to 1 | two filters' sums, mixed by p | nothing | never
+a2_between | f2e024cc | a2_start(); t 0 to 1 | the sound between two samples | nothing | never
+a2_quiet | f4fac345 | a2_bind() | every layer holds what silence would have left, so nothing thumps | A2 | never
+a2_start | 4ba24378 | once when the module is loaded | the filters between 44.1 and 48 kHz | A2.fir | never
+a2_bind | 5da481bc | q a whole capture (whole()) | its weights in the order they are needed, its lines and fast memory shared out | A2 | never: the sizes are the same for every A2
+a2_run | 9341f682 | a2_bind(); x 64 samples | the capture's 64 samples, through 48 kHz and back | y, A2 | never

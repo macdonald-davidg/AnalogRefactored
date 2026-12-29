@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/sitar.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | b49cb7be | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+aim | 721af50f | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+tune | 03dbc1ba | p the live knobs | the strings below stand in that key and scale | the strings' lengths, S | nothing when nothing changed
+ctl | 5e0b1d8d | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the sitar from rest, at these knobs without a glide | all of its memory | never
+proc | 6b7f9a12 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the sitar; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

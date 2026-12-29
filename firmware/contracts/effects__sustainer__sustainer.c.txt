@@ -1,0 +1,25 @@
+# contracts of firmware/effects/sustainer/sustainer.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+clampf | 33198581 | lo not above hi | x held within lo and hi | nothing | not a number gives lo
+fexp2 | 9f0da0d5 | x from -126 to 127 | 2 to the x within 0.01 % | nothing | wrong beyond: the solvers hold their values
+solve | b9fdb964 | q a stage's live numbers, gie and gel its currents | the stage's transistor and diodes balance | q->w, q->d, vb, vc | a fixed bound of steps
+load_stage | a6d982fb | nothing | a stage's numbers side by side for the loop | nothing | never
+store_stage | d97778cd | nothing | the stage's memories put back | q | never
+solve_dc | 27789bdb | gdc the load | the stage's voltages at rest, by halving 30 times | q | never
+popt | 328a0d6e | v a mod knob | 1 and its value; 0: the version's part stays | the number at out | never
+taper | 6a8bd53e | nothing | an audio pot's way, 0 to 1 | nothing | held at the ends
+move_state | 18aba593 | g0, g1 the old and new part | a capacitor's charge kept while its part changes, so nothing clicks | s | never
+set_volume | c3715bd6 | p the live knobs | the volume pot as a factor | S.vol | held at the pot's ends
+set_sustain | b9a53d62 | p the live knobs | the Sustain pot and what hangs on it | S.gtop, S.gbot, S.rs, S.gi2, S.i3, S.i4, S.q[1].gi | held at the pot's ends
+q4 | 367856af | steps 1 or more | the last transistor's collector voltage | S.w4, S.qx | a saturated one follows its line
+design | 11e1cdb0 | p the live knobs, full 1: all from rest | the circuit's numbers from its parts; charges are kept when a knob moves | S | every knob is held within its range
+hb_paths | 9edb8d0e | nc pairs of numbers | a sample through both ways of the half band filter | st, o0, o1 | never
+up2 | 6aca0224 | room for 2 n at x | n samples at twice the rate | x, st | never
+down2 | 011e34d8 | 2 n samples at x | n samples at half the rate | x, st | never
+clear_filters | 0f5a8a00 | nothing | the filters are silent | S.up, S.dn, S.i4c, S.i7c, S.hp_x, S.hp_y | never
+restart | b6969098 | params the live knobs | see the function | S | never
+ctl | dbdc51aa | the main loop, the sound faded out; params the block's 15 knobs, word is not used | see the function | all of its state | never
+run_booster | ec6f8a82 | n samples | the first transistor stage | x, S.q[0], its capacitors | as solve()
+run_clip2 | 6d269a80 | diodes 0 or 1 | the first clipping stage | x, S.q[1], its capacitors | as solve()
+run_clip3 | ff0f60ec | diodes, bypass 0 or 1 | the second clipping stage and the tone part | x, S.q[2], its capacitors | as solve()
+run_clippers | cb591752 | n samples | both clipping stages, the tone part and the last transistor, by what is fitted | x, S | as solve()
+proc | f0306247 | the audio interrupt; buf n (64) frames in pairs, params the 15 live knobs; ctl() before | the filters or parts of a knob that moved are worked out anew | buf, S | a state that is no number or far too large starts anew; switched off it does nothing; its state stays; works for any n up to 64

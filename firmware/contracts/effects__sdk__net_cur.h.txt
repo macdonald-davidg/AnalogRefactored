@@ -1,0 +1,19 @@
+# contracts of firmware/effects/sdk/net_cur.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+net_play | e8cc3b8b | c the ports, i one of kind ty, u its exponent | exponents, slope and current there, as cheap as its kind allows | the numbers at x, y, g, f | never
+net_near | f3812ebf | u the guess, n the solution | 1 when the port's curve between them is straight enough | nothing | 0 for a number that is none
+net_lim | 5a9648a5 | as net_near() | n, or less far for a junction | nothing | never
+net_open | 7ec22578 | the ports' idle currents known | the open voltages with the idle ports counted in | the np numbers at o | never
+net_law | 2647808f | as net_play(), for the search too | slope and current at u | the numbers at g, f | exponents are held below 100
+net_next | 50f99d76 | u the guess, n the solution | 1 when n is good; else 0 and u is the next guess. Late in a block "good" is wider | u, net_extra | never
+net_wide | 50506edb | c the ports | their matrix in double precision for the rare cases | W.k0 | never
+net_any | 67b3e8da | W.k0, p, u as above | one Newton step in double precision: solution n, currents j, next guess lim; 1 when n is good | j, n, lim | 0: go on from lim
+net_miss | 3ffb637d | as net_any() | how far u is from solving the equations; currents at f, and at e what p would have to be | the numbers at f, e | never
+net_rescue | 5e9dc70f | the usual way failed at u; live 0 for the bias search | 1, solution and currents, by halved steps, then by walking from the last solution | W.k0, u, j, n, net_left | 0: while playing the last solution's currents once more, so that no capacitor is thrown far off
+net_more | 9a4396c6 | it: how many steps this sample had | 1: go on; at a certain step from the state at rest | u, net_left | 0 when the sample or the block has had its share: the bound on what a block can cost
+net_bias | 21db0642 | K of the ports, p the open voltages without sound | the working point at c->w and v | c->w, the numbers at v | after all ways failed the best guess
+net_many | 2566ae34 | m what each port sees, constants | 1 when more than three ports count: then other code is cheaper | nothing | never
+CK_step | d07d0ffb | u the guess; the first q ports of this circuit's own arrangement, written out by the compiler | one step: solution n, currents j; 1 when good, else u is the next guess | u, j, n | 0: go on; with NET_SKIP and the block's time used up, 0 whatever else: u is then where the next sample starts
+CK_some | 1b266263 | as CK_step(), when some of the usually idle ports conduct | the same with those ports counted in | u, j, n | 0: go on
+CK_whole | 88630de4 | as CK_step(), when a transistor saturates or an op-amp reaches its rail | the same with all ports | u, j, n | 0: go on
+CK | 394831cc | c the ports as net_finish() left them, p the open voltages without the idle ports' share; the audio interrupt | the ports' currents j for this sample and a guess for the next; how many steps it took, 256 more when idle ports counted | c->u, c->w, j, net_left, net_extra | 0: no solution, j are the last ones that were; with NET_SKIP and the block's time used up j says nothing, the step has to be left out, and c->u goes on searching
+net_ftap | 43c60d58 | net_finish(); the constants that say which entries are not 0; the audio interrupt | the circuit's next output sample (and one more at tap) for the input in | c->x, c->fails, the number at tap | a sample without a solution keeps the last currents; after CSTUCK of them the circuit starts from rest: a click, not a hang

@@ -1,0 +1,29 @@
+# contracts of firmware/engine/editor.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+u16 | 11e0544d | 2 bytes at p | the number they make, low byte first | nothing | never
+u32 | 9ca55c3f | 4 bytes at p | the number they make, low byte first | nothing | never
+f32 | 4c9bfe51 | 4 bytes at p | the float they make | nothing | may be no number: those who use it check
+begin | d0d67fdc | room in the answer (1600 bytes in all) | a record of that kind and size begins; size bytes must follow | out_, reply_ | not checked: the largest answer, a patch with its scenes, has 1560 bytes
+b1 | ceb70724 | begin() | one byte more | out_ | never
+b2 | 9d31d720 | begin() | two bytes more, low first | out_ | never
+b4 | fed97df6 | begin() | four bytes more, low first | out_ | never
+bf | 4d3a13f9 | begin() | a float more | out_ | never
+letters | 459eaba9 | begin(); s ends with a zero or has n letters | n bytes more: the text, then zeros | out_ | never
+name_ | 0aff1d20 | as letters() | the same, the last byte always 0 | out_ | never
+send | ed4952db | begin() and what belongs to it | the answer is on its way | out_, the editor's queue | nothing without an answer; see editor_tell()
+settings_block | 0bf0230f | nothing | the record of the settings, 72 bytes as the original editor knows it | out_ | never
+drums_block | 0e5499d6 | nothing | the drums' record | out_ | never
+state_block | 546c02b4 | nothing | drums on, patch changed, page of the treadle | out_ | never
+geq_block | 4aa3e369 | nothing | the 31 values of the global EQ | out_ | never
+feet_block | 114d34ec | row 0 to 2 | the functions of one footswitch layout | out_ | never
+type_block | 3103ce45 | n 0 to 19 | one of the patch types' names | out_ | never
+variant_of | a1f8f2f7 | nothing | which effect of the block has that number | nothing | 0 when none has
+patch_block | 71a4a4eb | a patch at p, scenes at sc_ | the records of a whole patch in the original order, ours for the scenes behind them | out_ | never
+patch_from | ad297506 | left bytes of records at r | rec_ is patch n as the records say; what they leave out is as in an empty patch | rec_ | a record that is cut short ends it; orders and numbers that make no sense are left out
+stored | 47bc4996 | rec_ is a whole patch | it is in the flash as n, loaded anew when it is on show, and the editor is told whether it worked | the flash, the patch on show | the answer says 1 when the flash did not take it
+to_updater | 7cfa84a5 | main loop | does not return: silent for half a second, caches written back and off, the updater's word set, restart | all of the pedal | never
+one_setting | fc5c7a16 | sub as the original message 0x1008 numbers them; set or ask | the setting is as asked, or its value on its way | see each setting's function | unknown numbers do nothing
+patch_setting | f77afc07 | sub 0 to 6 | a patch setting set or told | see each function | others do nothing
+our_setting | 25f6e93f | k 0 to 11 | the value of a setting their message has no place for | nothing | another k gives the last one
+our_setting_put | eea6c8b1 | nothing | set, held at the ends of its range | see each function | values that make no sense change nothing
+record | d090ec16 | a record at r with left bytes there, kind GET or SET_ | it is carried out or answered; how many bytes it took. 0x3010 to 0x3013 are the boot loader's place: look, copy out, stage another, offer it (bootarea.c) | what it asks for | one that is longer than what is there is left out with all behind it; unknown kinds and those that would write raw flash do nothing; a boot loader is written by nobody but the one who stands at the pedal
+message | e5508892 | n bytes of records at m, 64 zeros behind them | all are carried out in order | see record() | never

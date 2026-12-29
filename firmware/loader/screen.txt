@@ -1,0 +1,13 @@
+# name|letters|color|row|text
+title|big|orange|50|AnalogRefactored
+sub|text|soft|78|Firmware recovery
+empty|text|red|106|No complete firmware is installed.
+damaged|text|red|106|The firmware is damaged.
+tries|text|red|106|The firmware did not start three times.
+ready|text|ink|136|Ready. Open the editor on your computer.
+busy|text|ink|136|Installing
+done|text|ink|136|Complete. Restarting
+again|text|red|136|Not complete. Send the file again.
+warn1|text|red|194|While installing: keep the power on
+warn2|text|red|218|and the USB cable in.
+leave|text|soft|254|To leave, hold BACK for two seconds.

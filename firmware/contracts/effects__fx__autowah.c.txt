@@ -1,0 +1,4 @@
+# contracts of firmware/effects/fx/autowah.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 959c5734 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 5007d240 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the moving filter from rest, at these knobs without a glide | all of its memory | never
+proc | 2f6a99d8 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, key the guitar before the chain, beat the length of a beat in ms; ctl() before | the block played through the moving filter; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

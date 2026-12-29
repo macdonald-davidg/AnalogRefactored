@@ -1,0 +1,9 @@
+# contracts of firmware/effects/sdk/net_fast.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+net_any | 877b9c87 | a circuit's ports at c, np of them; p the open voltages, u the present guess | one Newton step: the solution n, where to go next in lim; 1 when n is good enough | g, r, n, lim | 0: go on from lim
+net_border | dbb4f86c | M the factors for the first q ports; on: which of the others conduct | the solution n with those ports in it | n | never for a circuit of real parts
+net_miss | 6cc75fe9 | as net_any() | how far u is from solving the equations, as a sum of squares; the currents at f | the numbers at f | never
+net_rescue | 9160ebd9 | the usual way has failed; maxit CMAXIT while playing | 1 and the solution at n, by smaller steps or by walking from the last solution | u, g, r, n, net_left | 0 when the block's time for searching is used up: the last solution then stays
+CK_solve | 965ea21a | u the guess, the first q ports | one Newton step for them: n the solution, M its factors | x, y, g, r, n, M | never for a circuit of real parts
+CK_still | 34abccae | after CK_solve() | 1 when n is as good as u's straight line promises | nothing | 0: go on
+CK | d68a058e | c the ports, p the open voltages; the audio interrupt | the ports' voltages v and currents fo, a guess for the next sample; not 0 when solved | c, v, fo | 0: the best estimate, no guess beyond it
+net_fstep | f8faa904 | net_finish(); the constants that say which entries are not 0 | the circuit's next output sample | c->x, c->fails | after CSTUCK samples without a solution the circuit starts from rest

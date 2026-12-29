@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/gates.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+rest | c7bf7018 | nothing | the gates without a memory of the sound, open or shut | all of its memory | never
+ctl | 925c13bc | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the gate from rest, at these knobs without a glide | all of its memory | never
+split | 4ef3f983 | p the live knobs | the crossovers a tenth of the way nearer to Split 1 and 2 | S.k, ST.f1, ST.f2 | knobs beyond their range are cut to it
+bands | da1cac83 | z the filters' memory of one signal; lo holds the signal | it parted in three that add up flat | z, lo, md, hi | never
+proc | f0844932 | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the gate; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 30,000 starts it anew; switched off it changes nothing and rests

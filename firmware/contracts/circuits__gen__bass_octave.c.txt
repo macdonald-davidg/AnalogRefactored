@@ -1,0 +1,5 @@
+# contracts of firmware/circuits/gen/bass_octave.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+drive | 5ebc2753 | Y | the current through the bridge transistors and the transformer | X.v, X.w, X.c | its steps are bounded; bridge() begins from the last sample
+bridge | 51345144 | Y; u0 the driver's voltage | the voltage across the diodes' side for this sample | X | X.cold: starts from u0
+design | d29499ab | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | 10fc34e8 | n samples in volts at 88.2 kHz | input transistor (its emitter, d: the clean bass), Sensitivity, gain, phase splitter, follower, two-voice filter, mixer, output; and the driver transistors, the transformer's sides and the splitter, by bridge() | x, S, X | X.cold: it begins anew from the first sample

@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/digital.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+delays | f3b5fe74 | beat in ms | both delays in samples | the two numbers at t | held within 20 ms and 4 s; longer notes are halved
+wipe | 359fcaa7 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+ctl | 8108e50a | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the digital delays from rest, at these knobs without a glide | all of its memory | never
+get | 6eaacfe4 | d0, d1 the delay at the block's start and end | 64 samples read there, none from before the line was cleared | the 64 numbers at o | silence where nothing was written yet
+proc | 0068aa26 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the digital delays; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

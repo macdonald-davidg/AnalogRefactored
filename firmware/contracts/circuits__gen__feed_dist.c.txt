@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/feed_dist.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 1d1d158c | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch | every knob is held within its range, a part at 0 stays as built
+feed | 7cf3709e | one sample at the base rate | the tone of the second player: 0 while Press is off, else at the pitch caught | T, U | no pitch: it goes on with the last one
+run | d0493cf3 | n samples in volts at 88.2 kHz | mixer and transistor booster, op-amp stage, diodes, tone, follower, level; and the listener that catches the pitch, and its tone added before the first stage | x, S, T, U | a state that makes no sense begins at rest

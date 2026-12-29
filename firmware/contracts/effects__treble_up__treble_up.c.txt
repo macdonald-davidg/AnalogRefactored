@@ -1,0 +1,3 @@
+# contracts of firmware/effects/treble_up/treble_up.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | d1746446 | p the live knobs, full 1: all from rest | the circuit's numbers from its parts; charges are kept when a knob moves | S | every knob is held within its range
+run | 514f824d | n samples | the circuit's output | x, S.c | as the solver in sdk/circuit.h

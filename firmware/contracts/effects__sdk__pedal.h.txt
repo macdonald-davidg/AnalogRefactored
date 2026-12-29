@@ -1,0 +1,9 @@
+# contracts of firmware/effects/sdk/pedal.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+popt | c3fb354f | lo above 0 | the part takes the knob's value, held within lo to hi, in the solver's units | the number at out | 0 or less: the part stays as built
+pick | 5aeb342e | n at least 1 | a switch knob's position, 0 to n - 1 | nothing | held at the ends
+pot | cafae7a2 | nothing | the resistance, but never less than what a wiper keeps | nothing | never
+clear | be6137b0 | nothing | the filters around the circuit are silent | F.up, F.dn | never
+restart | a4b9c6fc | NK knob values at params | the pedal as just switched on, with these knobs | all of its state | never
+rate | eb198f28 | m samples at the base rate at x, a and b constants | they are at 2 to the b times the base rate instead of 2 to the a | x, the filters of the steps between | never
+ctl | dbdc51aa | the main loop, the sound faded out; params the block's 15 knobs | the pedal starts from rest | all of its state | never. word is not used: a circuit knows no tempo
+proc | 7667a82d | the audio interrupt; buf n frames in pairs (the left counts), params the live knobs | the circuit's sound in both sides; a knob that moved is taken over first | buf, the pedal's state | switched off it changes nothing; a sound that is no number or beyond 10000 gives one block of silence and a new start; output held within 8 (18 dB over full scale)

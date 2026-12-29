@@ -1,0 +1,23 @@
+# contracts of firmware/effects/three_heads/three_heads.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+seconds | 8621510a | beat in ms | the delay in seconds from knob or note | nothing | held within 0.02 and 4; long notes are halved
+heads_of | 53166330 | nothing | which heads play, a bit each | nothing | held within the seven positions
+last_of | c9ae4693 | m heads as bits | the last head that plays | nothing | never
+knob | 3f44cd12 | i one of K_* | a part's value from its knob | nothing | held within its range
+gauss | fca47054 | n equations, their matrix not singular | the matrix solved, its right sides replaced by the answers | a | never for real parts
+blank | ac1fd3fc | n rows | a matrix of zeros | a | never
+res | ef00b01d | p, q nodes | a conductance between them, q below 0: to ground | a | never
+cap | cc767da0 | g = 2 C fs, r in series | a capacitor as a resistor and its memory in column col; the resistor's share | a | never
+mixer | accdc89d | S.k | the mixer's network with its two capacitors, solved | S.mx, S.m.jm, S.s.jm, S.g56 | never for real parts
+tone | 0c03150a | S.k | the tone controls' network, solved | S.tn | never for real parts
+wipe | d008e063 | p the live knobs, beat in ms | blank tape, running at speed as if it had never stood still | S, pos | never
+rnd | c92862a4 | nothing | the next number by chance, -1 to 1 | S.seed | never
+wave | 4ce71a8a | nothing | a sine from two parabolas, -1 to 1 | nothing | never
+run | f99bdf23 | once a block; last the last head | the tape has moved on, motor and wow included; how strong the drop outs are | S.per, S.x, S.blk, pos, S.r1 to r3 | a speed that makes no sense is replaced
+head | 3a3e0318 | h below 3; play 0: only follow | 64 samples from that head, g times, added | o, S.h[h] | silence where the tape is still blank
+biq | c91f5bde | c five numbers | 64 samples through a filter | x, z | never
+row | 60414e74 | t 17 rows, at 0 to 16 | the filter between two rows | c | held at the last row
+playback | 44500a64 | the tape's 64 samples at x | playback amplifier, tone and mixer; what goes back to the tape at rec | x, rec, c | never
+record | b2559d09 | 64 samples of node 12 | they are on the tape, squeezed as by the amplifier and the tape | tape, S | never
+sane | 3c4c7e2e | n floats | 1 when each is a number within +-lim | nothing | 0 otherwise: the caller starts anew
+ctl | d23a9ab0 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its state | never
+proc | 687c9610 | the audio interrupt; buf n (64) frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the filters or parts of a knob that moved are worked out anew | buf, S | a state that is no number or far too large starts anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

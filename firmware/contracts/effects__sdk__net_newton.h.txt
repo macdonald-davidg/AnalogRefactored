@@ -1,0 +1,6 @@
+# contracts of firmware/effects/sdk/net_newton.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+CK_solve | 8d02acbf | u the guess, the first q ports | one Newton step for them: n the solution | x, y, g, r, n | never for a circuit of real parts
+CK_still | 404a8b3b | after CK_solve() | 1 when n is as good as u's straight line promises | nothing | 0: go on
+CK_miss | 1f44f7cd | as above | how far u is from solving the equations; the currents at f | the numbers at f | never
+CK_hard | 159307ea | the usual steps found nothing | u a step on along Newton's direction, halved until the equations are missed by less | u, x, y, g, r, n | after 14 halvings the smallest one
+CK | 6958885f | c the ports, p the open voltages; the audio interrupt | the ports' voltages v and currents fo, a guess for the next sample; not 0 when solved | c, v, fo | 0: the best estimate, no guess beyond it

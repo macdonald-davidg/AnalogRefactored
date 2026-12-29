@@ -1,0 +1,12 @@
+# contracts of firmware/effects/geq/geq.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+clear_state | 61b04727 | nothing | the filters are silent | S.z (Dyn EQ: also the follower) | never
+clampf | 14bdc718 | lo not above hi | x held within lo and hi | nothing | not a number gives lo
+band_f0 | c7c4bb53 | b below NB | the band's frequency, moved with the lowest string | nothing | never
+design | 8595d637 | b below NB | the band's filter | S.k[b] | never
+resp | 87edde12 | i, j below NB | what band j adds at band i's place, in dB | nothing | never
+setup | 00af7196 | low 30 to 110 Hz | the bands' places and the solved matrix of how they lean on each other | S.tf, S.tc, S.lu, S.piv | never: the diagonal is the largest
+step | 457726c7 | setup() | one step of the gains towards those that together give the curve asked for | S.g | never
+update | b252d779 | full 1: all | what hangs on knobs that moved is worked out anew | S.p and the filters | every knob is held within its range; nothing moved: nothing done
+level_of | e8295d01 | params the live knobs | the Level knob as a factor | nothing | held within +-15 dB
+ctl | 31818294 | the main loop, the sound faded out; params the block's 15 knobs, word is not used | the graphic equalizer from rest, at these knobs without a glide | all of its state | never
+proc | b4901f6c | the audio interrupt; buf n (64) frames in pairs, params the 15 live knobs; ctl() before | the block played through the graphic equalizer; the filters or parts of a knob that moved are worked out anew | buf, S | a state that is no number or far too large starts anew; switched off it does nothing; its state stays; n as given

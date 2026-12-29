@@ -1,0 +1,4 @@
+# contracts of firmware/effects/fx/comp.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 2e0d77c3 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 03590db1 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+proc | 697f025e | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

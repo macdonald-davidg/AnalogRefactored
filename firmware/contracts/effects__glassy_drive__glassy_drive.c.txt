@@ -1,0 +1,8 @@
+# contracts of firmware/effects/glassy_drive/glassy_drive.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+highpass | 5cd1c376 | gr = 2 C R / T, above 0 | a one pole high pass's numbers | h[0], h[1] | never
+hp | c016fbd3 | highpass() | a sample through it | h[2] | never
+guess | 358d8fcf | va the supply | where the solver of the first circuit begins | v | never
+design | 731580f1 | p the live knobs, full 1: all from rest | the circuit's numbers from its parts; charges are kept when a knob moves | S | every knob is held within its range
+run_first | afd8a5b5 | n samples | the first two circuits | x, S | as the solver in sdk/net.h
+run_second | d2b7c0ff | n samples | the third circuit | x, S | as the solver in sdk/net.h
+run | 873bb070 | n samples at the frame's rate | the block through all three circuits, each at its rate | x, S | as the solver in sdk/net.h

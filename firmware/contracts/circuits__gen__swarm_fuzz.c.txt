@@ -1,0 +1,5 @@
+# contracts of firmware/circuits/gen/swarm_fuzz.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | ec99d31c | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch | every knob is held within its range, a part at 0 stays as built
+run0 | 604a8427 | n samples in volts at 88.2 kHz; c part 1 by design() | part 1 (three transistors): 12 capacitors, 6 curves (transistor junctions, diodes, limits) solved by Newton for each sample | x, c's states | the solver's steps are bounded for the block (net_left); what is no number is found by the frame
+run1 | 615837b8 | n samples in volts at 88.2 kHz; c part 2 by design() | part 2 (tone network or the boost's way out): 5 capacitors, all linear, no loop | x, c's states | never
+run | 9e9f944e | n samples in volts at 88.2 kHz | three transistors, tone network or the boost's way out | x, S, the block's allowance of solver steps | the frame (sdk/pedal.h) finds what is no number and begins anew

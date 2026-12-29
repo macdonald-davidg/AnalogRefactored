@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/two_below.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+times | 6acfdc92 | nothing | a factor from 1/4 to 4 for a knob of 0 to 100 | nothing | held at the ends
+aim | 6b65b5b6 | p the live knobs | levels of the two voices at equal power, gain, output, Follow and the two filters behind | the seven numbers at q | every knob is held within its range
+ctl | d70fa039 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+proc | ecb78662 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block as two voices switched on and off by the note and by half or a quarter of it; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

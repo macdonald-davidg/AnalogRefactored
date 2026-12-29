@@ -1,0 +1,5 @@
+# contracts of firmware/engine/core.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+lim | 95eda50a | nothing | v, not below a and not above b; b wins when b is below a | nothing | never
+limf | 8f4fcac7 | v a number | v, not below a and not above b | nothing | never; a v that is no number (NaN) comes back as it is
+tell | 8bb710f1 | not from an interrupt | the editor on the computer learns of a change: record kind with two numbers | the editor's outgoing messages | dropped when no editor listens
+copy | 5d68342a | len bytes at to; s ends with a zero | the text at to, cut to len - 1 letters, ends with a zero; 0 | to | nothing is written for len 0 or less

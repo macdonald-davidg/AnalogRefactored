@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 David G MacDonald -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnalogRefactored editor for the GP-200</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><h1>GP-200</h1><nav id="nav"></nav><span class="grow"></span>
+<span id="dirty" class="main" hidden>Changed, not saved</span><button id="back" hidden>Back to the pedal's patch</button><button id="undo" title="Ctrl Z">Undo</button><button id="redo" title="Ctrl Y">Redo</button><button id="compare" title="Between your edit and the stored patch">Compare</button><button id="open">Open a file</button><button id="save" class="go" title="Ctrl S">Save</button>
+<label id="look" class="dim" hidden><input id="lookbox" type="checkbox">Look only</label><span id="lamp" aria-hidden="true"></span><button id="plug">Connect</button></header>
+<div id="say" role="status" hidden><span id="sayt" class="grow"></span><button id="sayx">Close</button></div>
+<main>
+<section id="play">
+<aside id="rail" aria-label="Patches on the pedal" hidden><input id="railfind" type="search" placeholder="Find a patch" aria-label="Find a patch"><div id="raillist"></div></aside>
+<div>
+<div id="empty" class="panel stack"><h2>Connect the pedal, or open a patch file</h2><p class="dim">Close any other editor first: only one program can talk to the pedal. Nothing is sent before you press Connect.</p><p class="dim">Knobs you turn here are heard at once. The pedal's memory only changes when you press Save or use the Patches page.</p><div class="row"><button class="go" onclick="document.getElementById('plug').click()">Connect</button><button id="open2">Open a file</button><button onclick="tab('firmware')">Install or recover firmware</button></div></div>
+<div id="lcd" hidden>
+<div id="head"><span id="num"></span><input id="name" maxlength="16" aria-label="Name of the patch"><div id="scenes" role="group" aria-label="Scenes"></div><div id="facts"></div></div>
+<div id="body"><div id="left"><div id="loopline"></div><div id="chain" role="group" aria-label="Signal chain. Click to edit, double click for on and off, drag to move"></div><div id="quick"></div><div id="feet"></div></div>
+<div id="meters" hidden><figure title="Your guitar after the input level"><canvas id="min" role="img" aria-label="Input level"></canvas><figcaption>Input</figcaption></figure><figure title="0 dB is where the outputs clip with Master all the way up"><canvas id="mout" role="img" aria-label="Output level"></canvas><figcaption>Output</figcaption></figure></div></div>
+</div>
+<div id="edit" class="panel" hidden><div id="ehead"></div><div id="etabs" class="tabs"></div><div id="epage"></div></div>
+</div>
+</section>
+<section id="patches" hidden><div class="stack"><p id="pneed" class="panel">Connect the pedal to see its 256 patches.</p><input id="pfind" type="search" placeholder="Find a patch" aria-label="Find a patch"><div id="pbar" class="row panel"></div><div id="banks"></div><div class="panel stack"><h3>Kept in this browser</h3><div id="kepttabs"></div><div id="kept"></div></div></div></section>
+<section id="catalog" hidden><div id="catbox"></div></section>
+<section id="firmware" hidden><div id="fwbox" class="stack"></div></section>
+<section id="setup" hidden><p id="sneed" class="panel">Connect the pedal to see its settings.</p><div id="stabs" style="margin-bottom:14px"></div><div id="spage"></div></section>
+</main>
+<script src="gp2.js"></script>
+<script src="live.js"></script>
+<script src="firmware.js"></script>
+<script src="ir.js"></script>
+<script src="a2.js"></script>
+<script src="catalog.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+<script src="rescue.js"></script>
+<script src="fwpage.js"></script>
+</body>
+</html>

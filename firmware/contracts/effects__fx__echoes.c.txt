@@ -1,0 +1,27 @@
+# contracts of firmware/effects/fx/echoes.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+samples | 4865e174 | most: the longest delay in ms | the delay in samples from knob or note | nothing | held; longer notes are halved until they fit
+get | 0b2ac150 | d0, d1 the delay at the block's start and end | 64 samples read there, none from before the line was cleared | the 64 numbers at o | silence where nothing was written yet
+reader | de12c4a4 | k 0 or 1, to the delay wanted | 64 samples of the line, the delay gliding there | the 64 numbers at o, ST.d[k] | a delay under a block jumps to the shortest that can be read
+glide | 886388c0 | k a place in ST.par | the value at the block's start, at step what it moves by in each sample | ST.par[k], the number at step | never
+limit | 1d98a648 | nothing | x, bent softly from about 3 on | nothing | never
+at | 18ce6435 | i 0 to 63 | the place in the line for sample i of this block | nothing | never
+wipe | d5ffc2dc | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+shelf | 2cacc496 | den above 0 | a filter that lifts or lowers the highs, from its time constants | the filter at k | never
+compact | 7f422cfd | x the input, t the delay | its filters, compander and 12 bits | y, line, ST | never
+top | 5b31b23e | nothing | how far a one pole filter for that bandwidth moves each sample | nothing | 1 for the full width
+way | 8f1acf2f | p the live knobs | what the two later models share: delay, sway, steps, hold and feedback | the values at w, S.ph, ST.par | never
+fetch | 5edab289 | way() | 64 samples of side s | the 64 numbers at r | as get()
+chain | 08ad06bf | m filters at k with their memories at z | the block of 64 went through them one after the other, in place | x, the memories at z | never
+rk | 184cf41c | x the input, t the delay | see the function | y, line, ST | never
+eight_bit | 074784f5 | x the input, t the delay | see the function | y, line, ST | never
+voice | 279b0a3b | with RACK | the block of the chosen model; another model begins from rest | y, line, ST | never
+tube | 70a91aad | nothing | a tube stage's curve | nothing | never
+twice | 833e3812 | k which stage; g0, n0 gain before and behind, moving by dg, dn | the block through it at twice the rate | v, ST.up, ST.dn | never
+voice#2 | b9fcc6e7 | with DRUM or OIL | the block of the drum with its heads, or of the oil can | y, line, ST | never
+voice#3 | 027dcc82 | with TAPS | the block of a delay with up to eight taps | y, line, ST | never
+seek | a8f80ffc | two places in the line | how much further the second must be read so that the wave fits | nothing | 0 when nothing fits
+doubler | 0f0f6abe | x the input, t the delay | see the function | y, line, ST | never
+voice#4 | f9437341 | with SHIFT | the block of a delay that changes pitch or runs backwards | y, line, ST | never
+voice#5 | 110a3ef8 | with SWEEP | the block of a delay with a moving filter in its loop | y, line, ST | never
+ctl | e2719f8f | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the delays with a character from rest, at these knobs without a glide | all of its memory | never
+proc | c3dee512 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the delays with a character; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

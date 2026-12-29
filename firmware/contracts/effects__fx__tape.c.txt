@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/tape.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | 198576c0 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+aim | 0899b5c6 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+shape | a6acca4a | k 1: jump, less: glide | the machine's bump and top | S.b and what goes with it | nothing when nothing changed
+ctl | 22247d81 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the tape machines from rest, at these knobs without a glide | all of its memory | never
+proc | 4ca430da | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the tape machines; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

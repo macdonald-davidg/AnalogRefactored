@@ -1,0 +1,3 @@
+# contracts of firmware/engine/reset.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+reset_ | 8decbfad | jumped to by the boot loader through vector 1 (0x4e8 bends here); nothing else is assumed | vectors at 0, the stack at 0x20008000, floating point on with small numbers as zero, on in begin_() | VTOR, MSP, CPACR, FPSCR, PRIMASK | never
+begin_ | 9971aac2 | from reset_(); runs from the code memory, uses no memory that is not set yet | watchdogs off, caches in order, all memory that counts on being zero is zero, no interrupt of the updater left; on in boot() | watchdogs, SysTick, caches and MPU, three stretches of memory, NVIC | never

@@ -1,0 +1,33 @@
+# contracts of firmware/engine/scenes.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+sc_live | 5ab317c4 | i 0 to 165: block * 15 + place, 165 the volume | the value on show | nothing | never
+sc_own | 2380b900 | as sc_live() | 1 when the scenes have values of their own there | nothing | never
+sc_drop | b4c86f7d | as sc_live() | all scenes share the value on show | sc.own, sc.n | nothing when they did already
+sc_many | 8bae5d14 | nothing | 1 when more than one scene is in use | nothing | never
+sc_keep | c23395e1 | nothing | switches and own values on show are kept in the scene they belong to | sc | never
+sc_tidy | 40efadcf | nothing | knobs that stand alike in all scenes take no place any more | sc | never
+sc_partner | 36096250 | as sc_live() | the Sync knob's place for a time, the time's for a Sync knob | nothing | -1 when it has none
+scene_turned | 8d1731db | before a knob changes by hand, MIDI or editor; slot 11 the volume | from now on every scene has its own value there, or, while "all scenes" is on, none has | sc | nothing with one scene; when 24 knobs have their own already this one is changed in all, and scene_full() says so once
+scene_slot_new | 2b15dbb6 | an effect was changed | its knobs have no own values | sc | never
+scene_now | e9a73649 | nothing | the scene on show, 0 to 3 | nothing | never
+scene_used | ca4d0cf9 | nothing | 1 when scene n is in use | nothing | 0 for a wrong n
+scene_many | 98edf08b | nothing | 1 when more than one is in use | nothing | never
+scene_full | 101567bd | nothing | 1 once after a knob found no place | sc.full | never
+scene_owns | 171382a3 | nothing | how many knobs have own values, up to 24 | nothing | never
+scene_all | 1e63c335 | nothing | 1 while changes count for all scenes | nothing | never
+scene_all_set | da7737c2 | main loop | on or off, told | sc.all | never
+scene_knob | df997bb9 | nothing | 1 when that knob (slot 11: the volume) has own values | nothing | 0 for wrong numbers
+scene_name | 2cb0a664 | 9 letters at to | its name, or "Scene n"; 1 when it is one the user gave | the text at to | a wrong n gives the first
+scene_name_set | 33e076cb | s ends with a zero | the name, 8 letters, spaces at its end cut; patch changed | sc.name | a wrong n changes nothing
+sc_jumps | 414d83eb | s 0 to 10 | bits of the knobs of its effect that click when they jump | nothing | all knobs for an effect the table does not know: they are muted rather than clicked
+scene_set | c0de17d7 | main loop | scene n is on show, made as a copy when it was not in use: switches, loop, volume and own knobs all between two blocks of sound; knobs that would click change in a dip of 12 ms; pedals keep their place; told | G.p, G, sc, e_dip; interrupts are off while the values change | nothing for the scene on show or a wrong n
+scene_step | f42a75da | d 1 or -1 | the next scene in use is on show | see scene_set() | with one in use the next one is made
+scene_remove | d2108ffd | main loop | scene n is no longer in use; told, patch changed | sc | nothing for the last one or one that is not in use
+scene_copy | bb1f6113 | main loop | scene n is as the one on show; told, patch changed | sc | nothing for the one on show
+scene_alike | 98958208 | main loop | that knob stands in all scenes as it does now | sc | nothing for wrong numbers or one scene
+sc_good | c246ab60 | a block of 380 bytes | 1 when it is one of ours and fits together | nothing | 0
+scenes_pack | f705d583 | room at b | 1 and the scenes as they lie in the flash; values keep 24 of their 32 bits | the memory at b, sc tidied | 0 and zeros when there is nothing worth keeping
+scenes_unpack | fb540587 | the patch on show is loaded | the scenes are those of b | sc | a block that is not good gives one scene; values that make no sense are taken from the patch
+scenes_read | 86f17289 | room at to | 1 and the scenes of patch n as stored | the memory at to | 0 and zeros
+scenes_open | 802ee8fa | patch n is loaded | its scenes are there | sc | as scenes_unpack()
+record_put | 9e485113 | n 0 to 255; main loop | patch and scenes are in the flash; not 0 | the flash | 0 when it did not take them
+patch_put | 1f4d7eb2 | n 0 to 255; main loop | the patch on show with its scenes is stored as n; not 0 | the flash | 0 when it did not take them

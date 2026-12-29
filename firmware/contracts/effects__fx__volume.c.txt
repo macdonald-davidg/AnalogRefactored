@@ -1,0 +1,3 @@
+# contracts of firmware/effects/fx/volume.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ctl | 00e8af2a | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the volume pedal from rest, at these knobs without a glide | all of its memory | never
+proc | 58a2733f | the audio interrupt; buf n frames in pairs | the volume, highs turned down less, gliding there | buf, st | states that make no sense begin at silence; switched off it changes nothing

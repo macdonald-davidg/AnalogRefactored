@@ -1,0 +1,11 @@
+# contracts of firmware/effects/fx/freeze.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+start | f3c28f53 | p the live knobs | the freezer from rest, at these knobs without a glide | all of its memory | never
+ctl | b1834f96 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the freezer from rest, at these knobs without a glide | all of its memory | never
+circle | d2f19cf7 | t 0 to 1 | sine and cosine of t turns | the two numbers | held at the ends
+frac | b879d26d | nothing | t without its whole turns | nothing | never
+power | 0ed768cb | i a line of the spectrum | its strength squared | nothing | never
+rev | 42d5ea2d | k below 4096 | its 12 bits in turned order | nothing | never
+fft_some | 3138f595 | a job of that kind began | a part of the transform; 1 when it is done | z, S.stage, S.idx | 0: go on in the next block
+next | 15da987b | nothing | that job begins | S.job, S.idx, S.stage | never
+work | 83a5446f | once a block | a small part of the job under way, so that no block costs much | the work memory, S | never
+proc | 9a2c39cf | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the freezer; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

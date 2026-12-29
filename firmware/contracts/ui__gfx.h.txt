@@ -1,0 +1,13 @@
+# contracts of firmware/ui/gfx.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+mix | 4c6a7d0c | two colors, t 0 (a) to 256 (b) | the color between | nothing | never
+box | ea8dbec0 | fb set | the box is filled, cut at the screen's edges | the frame buffer fb | nothing for a box outside or without size
+root | 6ea7e26e | x 0 or more | its square root | nothing | no number for less than 0
+round_box | 359aa0a4 | r at most half of w and h; the whole box on the screen | filled, corners smooth against bg | the frame buffer | NOT cut at the edges in its corners: callers keep it on the screen
+sin_turn | 9f9a24b4 | t an angle in turns, within what an int holds | its sine, to about 0.001 | nothing | never
+ring | fb315a01 | d x d points on the screen; a, b 0 to 1; th below d / 2 | a knob's ring, the part from a to b in c, the rest in rail, everything else in the square bg | the frame buffer | never; NOT cut at the edges
+glyph | 48d08ea1 | letters of f in order | the letter c | nothing | 0 when the font has none
+utf | 94286ef6 | s at a letter, the text ends with a zero | the letter, s behind it; the inch mark of the original cabinet names is put right | the pointer at s | a broken byte counts as a letter of its own
+width | 9d8a74e8 | s ends with a zero | how many points wide the text is, letters there are not count as a dash | nothing | never
+text | f403067f | y the feet of the capitals; max 0 or the room | the text in c on bg, cut with dots when it is wider than max; where it ends | the frame buffer, cut at the screen's edges | never
+text_mid | 538d4d73 | w the room from x on | the text in the middle of it, cut when too wide | the frame buffer | never
+text_right | 4bf67b41 | nothing | the text ends at x | the frame buffer | never

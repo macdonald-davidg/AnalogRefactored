@@ -1,0 +1,13 @@
+# contracts of firmware/effects/fx/verb.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+extra | 486d2438 | nothing | what the third kinds need is cleared | X | never
+wipe | f4410f37 | nothing | up to some more samples of the long memory are cleared; S.clean says how far it got | its own memory | never
+still | 8f48df06 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+pole | 322027e2 | m gain at the frequency whose cosine is c, 0 to 1 | the one pole low pass that has it | nothing | 0 (no filter) for m 1
+design | 45954fb7 | p the live knobs | everything the block needs that depends on them; worked out only when one moved | the numbers it keeps | every knob is held within its range
+allpass | 34000ed3 | n not shorter than a block | the block through an all-pass of that length | the ring l, x | never
+mix | f7197940 | n samples | g times x added to y | y | never
+loss | 635fd077 | two lines | low pass, bass shelf and gain on both, side by side | x, y, both states | never
+spread | 3a0c0d9d | design() | the block through the chain that spreads the start | x, ST.y, ST.x1 | never
+shift | b70718ec | ratio the pitch | the block at another pitch, by two reading heads | x, gran, S.gp | never
+ctl | 79f5b455 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the reverbs from rest, at these knobs without a glide | all of its memory | never
+proc | 60cb531a | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the reverbs; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

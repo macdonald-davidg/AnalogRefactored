@@ -1,0 +1,112 @@
+# Our 100 drum styles, in the firmware's order of kinds and styles (names as in ui/drums.txt). Written for this project.
+# name | steps per bar / steps per quarter note | swing % (0: straight; 33: triplet) | bar A | what is different in B | what is different in the fill F        four bars: A B A F
+# voices: K kick S snare X stick H hat h half-open O open P foot R ride B bell C crash T t toms W cowbell M tambourine Q shaker V claves G g congas E deep kick N machine snare L clap e z machine hats
+# X loud, x normal, m softer, o ghost note. "=" clears a voice. C1: a crash on the first beat of the first bar
+[Rock]
+Classic Rock 1 | 16/4 | 0 | C1 H:x.m.x.m.x.m.x.m. S:....X.......X... K:X.......X.x..... | K:X.....x.X.x..... | S:....X.......X.xX T:............x... H:x.m.x.m.x.m.....
+Classic Rock 2 | 16/4 | 0 | C1 H:x.m.x.m.x.m.x.m. S:....X.......X... K:X..x....X....... | K:X..x....X..x.... | S:....X.......XxX. t:..............xx H:x.m.x.m.x.m.....
+Classic Rock 3 | 16/4 | 0 | C1 R:x.m.x.m.x.m.x.m. S:....X.......X... K:X.x.....X.x....x | K:X.x....xX.x..... | S:....X...XxX..... T:...........xx... t:.............xxx R:x.m.x.m.........
+Classic Rock 4 | 16/4 | 0 | C1 H:x.m.x.m.x.m.x... O:..............x. S:....X.......X... K:X......xX.x..... | K:X......xX....... | S:....X.......XXXX H:x.m.x.m.x.m..... O:=
+Classic Rock 5 | 16/4 | 0 | C1 h:X...x...X...x... S:....X.......X... K:X.....x.X.....x. | K:X.....x.X.x..... | S:....X.....X.X.XX h:X...x...X.......
+Classic Rock 6 | 16/4 | 0 | C1 H:xmxmxmxmxmxmxmxm S:....X..o.o..X... K:X.......x.x..... | K:X..x....x.x..... | S:....X..o.o..XxXx H:xmxmxmxmxmxm....
+Hard Rock 1 | 16/4 | 0 | C1 h:X.x.X.x.X.x.X.x. S:....X.......X... K:X.X.....X.X..... | K:X.X....xX.X..... | S:....X.......X.X. T:............x.x. t:.............x.X h:X.x.X.x.X.x.....
+Hard Rock 2 | 16/4 | 0 | C1 h:X...X...X...X... S:....X.......X... K:X..X..X.X..X.... | K:X..X..X.X.X..... | S:....X...X.X.X.XX h:X...X...........
+Hard Rock 3 | 16/4 | 0 | C1 B:X...X...X...X... S:....X.......X... K:X.xx....X.xx..x. | K:X.xx..x.X.xx.... | S:....X...XX...... T:..........XX.... t:............XXXX B:X...X...........
+Post Rock 1 | 16/4 | 0 | C1 R:x.m.x.m.x.m.x.m. S:........X....... K:X.....x.....x... | K:X.....x.......x. | S:........X..oxxXX R:x.m.x.m.x.......
+Post Rock 2 | 16/4 | 0 | C1 T:..x..x....x..x.. t:X..x..x.X..x..x. S:....m.......m... K:X.......X....... | K:X......xX....... | S:....m...mmxxxXXX T:..x..x.......... t:X..x..x.........
+Post Rock 3 | 16/4 | 0 | C1 R:X.x.X.x.X.x.X.x. S:....X..o....X..o K:X..x..x...x..... | K:X..x..x...x...x. | S:....X..oX.o.XxXX
+Garage Rock | 16/4 | 0 | C1 h:X.X.X.X.X.X.X.X. S:....X.......X... K:X.....X.X....... | K:X.....X.X.X..... | S:X...X...X...XxXx h:=
+Prog Rock | 16/4 | 0 | C1 R:x.mox.mox.mox.mo S:....X..o.o.oX..o K:X..x..x....x..x. | K:X..x..x..x....x. | S:....X..oX.xx.... T:...........xXx.. t:..............xX R:x.mox.mo........
+Surf Rock | 16/4 | 0 | C1 R:x.m.x.m.x.m.x.m. S:....X.X.....X... K:X.......X....... | K:X.......X.x..... | S:XxxxXxxxXxxxXxxx R:=
+Punk 1 | 16/4 | 0 | C1 h:X.x.X.x.X.x.X.x. S:..X...X...X...X. K:X...X...X...X... | K:X...X..xX...X... | S:..X...X.XxXxXXXX h:X.x.X.x.........
+Punk 2 | 16/4 | 0 | C1 h:X...X...X...X... S:....X.......X... K:X.X...X.X.X...X. | K:X.X...X.X.X..... | S:....X...X.X.XXXX h:X...X...........
+Punk 3 | 16/4 | 0 | C1 H:x.x.x.x.x.x.x.x. S:....X.......X... K:X.....X...X..... | K:X.....X...X...X. | S:....X.......XXXX H:x.x.x.x.x.x.....
+Punk 4 | 16/4 | 0 | C1 R:X.x.X.x.X.x.X.x. S:..X...X...X...X. K:X..xX...X..xX... | K:X..xX..xX..xX... | S:..X...X.XX...... T:..........XX.... t:............XXXX R:X.x.X.x.........
+Post Punk 1 | 16/4 | 0 | C1 H:x.x.x.x.x.x.x.x. S:....X.......X... K:X...X...X...X... O:..m...m...m...m. | K:X...X...X...X.x. | S:....X..x....X.xx
+Post Punk 2 | 16/4 | 0 | C1 H:xmxmxmxmxmxmxmxm S:....X.......X... t:......x...x..... K:X.......X....... | T:..............x. K:X..x....X....... | T:............xx.. t:..............xx S:....X...........
+Heavy Metal 1 | 16/4 | 0 | C1 h:X...X...X...X... S:....X.......X... K:X.xxX.xxX.xxX.xx | K:X.xxX.xxX.xxXxxx | S:....X...XXXX.... T:............XX.. t:..............XX h:X...X...........
+Heavy Metal 2 | 16/4 | 0 | C1 R:X.x.X.x.X.x.X.x. S:....X.......X... K:XxxxXxxxXxxxXxxx | B:X.......X....... | S:XXXX............ T:....XXXX........ t:........XXXXXXXX R:=
+Nu-Metal 1 | 16/4 | 0 | C1 h:X.x.X.x.X.x.X.x. S:....X..o....X... K:X..X..X..X.X..X. | K:X..X..X..X.X.... | S:....X..oX..XX.XX h:X.x.X.x.........
+Nu-Metal 2 | 16/4 | 0 | C1 O:X.......X....... H:..x.x.x...x.x.x. S:........X....... K:X..X.X....XX.... | K:X..X.X....XX..X. | S:........X.X.XXXX H:..x.x.x......... O:X...............
+Hardcore | 16/4 | 0 | C1 h:X...X...X...X... S:........X....... K:X..XX.X...XX..X. | K:X..XX.X...XXXX.. | S:X.X.X.X.XXXXXXXX h:=
+EMO | 16/4 | 0 | C1 R:X.x.X.x.X.x.X.x. S:....X..X.X..X... K:X.x...x...x..... | K:X.x...x...x...x. | S:....X..XX.X.XxXx
+Grunge | 16/4 | 0 | C1 O:X...x...X...x... S:....X.......X..x K:X.x....xX.x..... | K:X.x....xX.xx.... | S:....X...X..X..XX O:X...x...........
+New Wave | 16/4 | 0 | C1 H:x.x.x.x.x.x.x.x. N:....X.......X... E:X...X...X...X... | L:....m.......m... | N:....X.......XxXX
+Rock 5/4 | 20/4 | 0 | C1 H:x.m.x.m.x.m.x.m.x.m. S:....X.......X....... K:X.......X.x.....x.x. | K:X......xX.x.....x... | S:....X.......X...XxXX H:x.m.x.m.x.m.x.m.....
+[Funk]
+Funk 1 | 16/4 | 8 | C1 H:xmxmxmxmxmxmxmxm S:....X..o.o..X..o K:X.x.......x..x.. | K:X.x....x..x..... | S:....X..o.o.xX.xx
+Funk 2 | 16/4 | 6 | C1 H:xmxmxmx.xmxmxmxm O:.......m........ S:....X..o.oo.X..o K:X..x..x...x..x.. | K:X..x..x...x....x | S:....X..oXo.oX.Xx
+Funk 3 | 16/4 | 10 | C1 H:x.xmx.xmx.xmx.xm S:.o..X..o.o..X.o. K:X.....x..x....x. | K:X.....x..xx..... | S:.o..X..o.xxoXoxX
+Funk 4 | 16/4 | 5 | C1 H:xmxmxmxmxmxmxmx. O:...............m S:....X....x..X... K:X.x...x...x..... | K:X.x...x.....x.x. | S:....X..x.x..X.xX
+Jazz Funk 1 | 16/4 | 12 | R:x.mox.mox.mox.mo P:....x.......x... S:....X..o.o.o.X.o K:X..x......x..... | K:X..x...x..x..... | S:....X..oX.o.xoXx
+Jazz Funk 2 | 16/4 | 12 | H:xoxmxoxmxoxmxoxm S:....X..o....X.oo K:X......x.xx..... W:x...m...x...m... | K:X......x.x....x. | S:....X..o.xo.X.xx
+Jazz Funk 3 | 16/4 | 15 | B:x...x...x...x... R:..m...m...m...m. S:...oX..o.o..X..o K:X.x....x..x..... | K:X.x..x....x..x.. | S:...oX.oxX.oxX.xx
+[Blues]
+Blues 1 | 12/3 | 0 | C1 H:x.mx.mx.mx.m S:...X.....X.. K:X.....X.m... | K:X....mX..... | S:...X.....Xxx
+Blues 2 | 12/3 | 0 | C1 H:xmmxmmxmmxmm S:...X.....X.. K:X....xX..... | K:X....xX.x... | S:...X.....x.. T:..........x. t:...........X
+Blues 3 | 12/3 | 0 | C1 R:x.mx.mx.mx.m P:...m.....m.. S:...X..o..X.. K:X....xX....x | K:X.....X....x | S:...X..XxxX.x
+Blues 4 | 16/4 | 0 | C1 H:x.m.x.m.x.m.x.m. S:....X.......X... K:X.....x.X....... | K:X.....x.X.x..... | S:....X.......X.xx
+Swing | 12/3 | 0 | R:x..x.mx..x.m P:...x.....x.. K:m..m..m..m.. S:........o... | S:.....o...... | S:...o.x..x..x
+Shuffle | 12/3 | 0 | C1 H:x.xx.xx.xx.x S:o.oX.oo.oX.o K:X..m..X..m.. | K:X..m.xX..m.. | S:o.oX.oXxxXxx
+Shuffle 3/4 | 9/3 | 0 | H:x.xx.xx.x S:...x..X.. K:X.......m | K:X....m... | S:...x..Xxx
+Bluegrass | 16/4 | 0 | S:o.xoo.xoo.xoo.xo K:X...X...X...X... | S:o.xoo.xoo.xooxxo | S:o.xoo.xoXoxoXxXx
+Country | 16/4 | 0 | H:x.m.x.m.x.m.x.m. X:....X.......X... K:X.......X.x..... | K:X.....x.X....... | X:....X.......X.xx
+Country Folk | 16/4 | 0 | Q:x.m.x.m.x.m.x.m. X:....x.......x... K:X.......X....... | K:X.......X.....m. | X:....x.....x.x... M:..............xx
+[Pop]
+Pop 1 | 16/4 | 0 | C1 H:x.m.x.m.x.m.x.m. S:....X.......X... K:X.......X.....x. | K:X..x....X....... | S:....X.......X..x O:..............x. H:x.m.x.m.x.m.x...
+Pop 2 | 16/4 | 0 | H:x.m.x.m.x.m.x.m. S:....X.......X... L:....m.......m... K:X..x..x...x..... | K:X..x..x...x..x.. | S:....X.......XxxX
+Pop 3 | 16/4 | 0 | C1 O:..x...x...x...x. H:x...x...x...x... S:....X.......X... K:X...X...X...X... M:x.m.x.m.x.m.x.m. | K:X...X...X...X.x. | S:....X.......X.XX
+Hip Hop 1 | 16/4 | 18 | H:x.m.x.m.x.m.x.m. S:....X.......X... K:X..x...x..x..... | K:X..x...x..xx.... | S:....X.....o.X..o
+Hip Hop 2 | 16/4 | 20 | H:x.mmx.m.x.mmx.m. S:....X.......X..o E:X......x..x..... | E:X.x....x..x..... | S:....X..o.o..X.ox
+Hip Hop 3 | 16/4 | 0 | e:x.x.x.xxx.x.xxxx L:....X.......X... N:....m.......m... E:X.....x...x..x.. | E:X.....x.x....x.. | e:x.xxx.x.xxxxxxxx
+Hip Hop Rock | 16/4 | 10 | C1 h:X...x...X...x... S:....X.......X... K:X.x....x.xx..... | K:X.x....x.xx...x. | S:....X...X.x.X.xX
+Pub | 16/4 | 0 | C1 H:x.x.x.x.x.x.x.x. S:....X.......X... K:X...x...X...x... M:....x.......x... | K:X...x...X..xx... | S:....X.......X.X. L:....x.......x.x.
+[Jazz]
+Jazz 1 | 12/3 | 0 | R:x..x.mx..x.m P:...x.....x.. K:o..o..o..o.. S:.....o...... | S:........o..o | S:.....x..x.ox
+Jazz 2 | 12/3 | 0 | R:x..x.xx..x.x P:...x.....x.. S:..o.....x... K:m..........m | K:m....m...... S:........o..x | S:..o..x.xx.xx
+Jazz 3 | 9/3 | 0 | R:x..x.mx.. P:...x..... S:.....o..o K:x........ | S:........x | S:...o.xx.x
+Jazz 4 | 12/3 | 0 | R:x..x.mx..x.m P:...x.....x.. X:.........x.. K:m.....m..... | X:.........x.. K:m....m...... | X:.....x...x.x
+Bossanova 1 | 16/4 | 0 | H:x.m.x.m.x.m.x.m. X:x..x..x...x..x.. K:X..mx..mX..mx..m | X:x..x..x...x..x.. | X:x..x..x...x.x.x.
+Bossanova 2 | 16/4 | 0 | Q:xmmxxmmxxmmxxmmx X:..x..x....x..x.. K:X..mx..mX..mx..m G:....m.......m.m. | X:x..x..x......x.. | G:....m...x.x.x.xx
+Fusion | 16/4 | 6 | C1 B:x...x...x...x... R:..m...m...m...m. S:.o.oX..o.o.o.X.o K:X..x..x...x....x | K:X.....x.x.x..x.. | S:.o.oX.xxX....... T:.........xxx.... t:............xxxX
+[Electronic]
+Electro1 | 16/4 | 0 | e:x.x.x.x.x.x.x.x. N:....X.......X... E:X.....x...x..... | E:X.....x...x..x.. | N:....X.......X.xx L:............X...
+Electro2 | 16/4 | 0 | e:xmxmxmxmxmxmxmxm N:....X.......X... L:....x.......x... E:X..x..x.X....... | E:X..x..x.X..x.... | N:....X..x..x.X.xx
+Techno | 16/4 | 0 | E:X...X...X...X... z:..x...x...x...x. e:xm.mxm.mxm.mxm.m L:....x.......x... | L:....x.......x..m | L:....x.......xxxx
+TripHop | 16/4 | 18 | H:x.mox.m.x.mox.m. S:....X..o....X... K:X.x.......xx.... | K:X.x....x..x..... | S:....X..o.o..X.ox
+Electronic Pop | 16/4 | 0 | E:X...X...X...X... z:..x...x...x...x. e:x...x...x...x... N:....X.......X... | E:X...X...X...X.x. | N:....X.......XxXx L:............X.X.
+Break Beat | 16/4 | 6 | H:x.x.x.x.x.x.x.x. S:....X..o.o..X..o K:X.x.......xx.... | S:....X..o.o....X. K:X.x.......x..... | S:....X..x.xo.X.xX
+Drum&Bass | 16/4 | 0 | H:x.x.x.x.x.x.x.x. S:....X..o.o..X... K:X.........X..... | S:....X..o.o..X..o K:X.x.......X..... | S:....X..X.xo.X.xX
+[World]
+Latin 1 | 16/4 | 0 | W:x.x.xx.xx.xx.x.x X:....x.......x... G:............x.x. g:..............mm K:X..x..x.X..x..x. | G:......x.....x.x. | G:....x.x...x.x.xx g:........xx......
+Latin 2 | 16/4 | 0 | R:x.xxx.xxx.xxx.xx V:x..x..x...x.x... G:....m.......x.x. K:...x..x....x..x. | G:....m.x.....x.x. | S:....x.x.x.x.x.xx
+Latin 3 | 16/4 | 0 | W:x...x...x...x... Q:xmmmxmmmxmmmxmmm V:..x.x...x..x..x. g:..............xx G:......x.....x... K:X.......X....... | G:....x.x.....x... | G:x.x.x.x.x.xxx... g:.............xxx
+Latin Pop 1 | 16/4 | 0 | H:x.m.x.m.x.m.x.m. S:...x..x....x..x. K:X...X...X...X... | S:...x..x....x..xo | S:...x..x....xXxXx
+Latin Pop 2 | 16/4 | 0 | Q:xmxmxmxmxmxmxmxm S:...X..X....X..X. E:X...X...X...X... L:...m..m....m..m. | E:X...X...X...X.x. | N:...x..x....xx.xx
+Samba | 16/4 | 0 | Q:XmmxXmmxXmmxXmmx X:x.x..x.x.x..x.x. g:....X.......X..m K:X..xX..xX..xX..x | X:.x.x.x..x.x..x.x | S:x.x.xx.xx.x.xxxx
+Tango | 16/4 | 0 | S:X...x...x...x.xx K:X.......X....... | S:X..xx...x...x.xx | S:X..xx..xX.x.XxXx
+Beguine | 16/4 | 0 | Q:x.mmx.m.x.m.x.m. X:x.xxx.x.x.x.x.x. K:X.......X...x... g:....x.....x..... | g:....x.....x...x. | G:........x.x.x... g:..............xx
+Ska | 16/4 | 0 | O:..x...x...x...x. H:x...x...x...x... S:....X.......X... K:X.......X....... | X:..............x. | S:....X...X.x.X.xx
+Polka | 8/4 | 0 | K:X...X... S:..x...x. H:x.x.x.x. | S:..x...xx | S:..x.x.xx
+Waltz | 12/4 | 0 | K:X........... X:....x...x... R:x...x...x... | X:....x...x.m. | X:....x...x.xx
+Reggae 1 | 16/4 | 14 | H:x.m.x.m.x.m.x.m. X:........X....... K:........X....... | X:........X..m..m. | S:........X...x.xx
+Reggae 2 | 16/4 | 14 | H:xmm.xmm.xmm.xmm. X:....x..m....x... K:X...X...X...X... | O:..............m. | S:....X..x..x.X..x
+Mazuke | 12/4 | 0 | K:X........... S:..x.X...x... H:x...x...x... | S:..x.x...X... | S:..x.X...x.xx
+Musette | 6/2 | 0 | K:X..... X:..x.x. M:....m. R:x.m.m. | X:..x.xm | S:..x.xx
+March 1 | 16/4 | 0 | S:X.xxX.x.X.xxX.x. K:X...X...X...X... | S:X.xxX.x.X.x.X... | S:X.xxX.xxXxxxX...
+March 2 | 12/3 | 0 | S:X.xX.xX.xXxx K:X.....X..... | S:X.xX.xXxxX.. | S:XxxXxxXxxX..
+March 3 | 16/4 | 0 | S:XoooXoooXoxoXoxo K:X.......X....... | S:XoooXoooXxxxX.x. | S:XxoxXxoxXxxxX...
+New Age 1 | 16/4 | 0 | Q:m.o.m.o.m.o.m.o. X:........m....... K:X.........m..... g:......m.......o. | G:......o......... | G:..........o.m... g:............m.mo
+New Age 2 | 12/4 | 0 | R:m.o.m.o.m.o. X:......m..... K:X..........o G:....o....... | G:....o...o... | g:......m.o.mo
+World | 16/4 | 0 | g:X..x..x.X..x..x. G:..m.m..m..m.m.xx Q:x.m.x.m.x.m.x.m. K:X.......X....... M:....x.......x... | G:..m.m..m..mxm.x. | G:x.xxx.xxxxxxx... g:............x.xx
+[Metro]
+1/4 | 4/4 | 0 | X:X...
+2/4 | 8/4 | 0 | X:X....... H:....x...
+3/4 | 12/4 | 0 | X:X........... H:....x...x...
+4/4 | 16/4 | 0 | X:X............... H:....x...x...x...
+5/4 | 20/4 | 0 | X:X................... H:....x...x...x...x...
+6/4 | 24/4 | 0 | X:X....................... H:....x...x...x...x...x...
+7/4 | 28/4 | 0 | X:X........................... H:....x...x...x...x...x...x...
+6/8 | 6/2 | 0 | X:X..x.. H:.xx.xx
+7/8 | 7/2 | 0 | X:X...... H:.xxxxxx
+9/8 | 9/2 | 0 | X:X..x..x.. H:.xx.xx.xx

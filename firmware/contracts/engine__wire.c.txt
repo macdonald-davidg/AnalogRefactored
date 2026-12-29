@@ -1,0 +1,7 @@
+# contracts of firmware/engine/wire.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+at_ | 3116c7c5 | i: a running count, not a place | the byte of the queue at that count | nothing | never
+editor_push | a13a5165 | from the main loop, or from editor_tell() | as many pieces of 185 bytes of the waiting messages as USB takes now are gone, in order | the queue, USB's outgoing buffer | without a computer all that waits is thrown away; when USB is full the rest waits for the next call
+editor_tell | a372816d | n bytes of whole records at m, kind GET or SET_; not from an interrupt | 0; the message waits or is gone | the queue | -1 when the queue (32 KB) has no room: the message is lost; 0 and nothing kept when no computer is there
+same | 4bfa3886 | n bytes at both | 1 when all are equal | nothing | never
+frame | e916bab0 | f: n bytes from f0 to f7 | the length of the message that is complete with this piece; it stands in in_, 64 zeros behind it | in_, want_, got_ | 0 when it is not ours, not complete yet, or its lengths do not fit together: then what was collected is thrown away. A piece that comes twice is counted twice and spoils the message; the sender asks again
+editor_poll | 9e9f26aa | the main loop; e_usb() and message() ready | what came over USB is sorted: notes and controls to e_usb(), one whole message at most to message(), the rest stays for the next call | its buffers, what those two touch | SysEx longer than 512 bytes in one piece is cut and does not fit frame(); it does no harm

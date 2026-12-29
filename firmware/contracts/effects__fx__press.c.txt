@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/press.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 3930cc97 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 0cbabf52 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the three band compressor from rest, at these knobs without a glide | all of its memory | never
+bend | ebf742e1 | knee above 0 | how much the compressor asks for, bent softly at the threshold | nothing | never
+proc | 8fb87e07 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the three band compressor; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

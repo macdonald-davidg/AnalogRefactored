@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/buscomp.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | b48d2ee0 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 03590db1 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the bus compressor from rest, at these knobs without a glide | all of its memory | never
+sw | 94557bd2 | nothing | a switch knob's position | nothing | held at the ends
+proc | 85ca7048 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the bus compressor; knobs that moved are glided to | buf, its own memory | a state that is no number starts it anew; switched off it changes nothing and rests

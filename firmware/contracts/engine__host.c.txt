@@ -1,0 +1,49 @@
+# contracts of firmware/engine/host.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+module | 601121c5 | nothing | effect v of block slot in the library, the first one for a v there is not | nothing | 0 without a library or for a wrong slot
+variant | d189c556 | slot 0 to 10 | which module the block needs: all cabinets share one | nothing | never
+knob_of | b8086290 | nothing | the description of knob k of the effect in the block | nothing | 0 when there is none
+place | 507d8f34 | nothing | where the knob's value lies in the patch, 0 to 14 | nothing | 0 when there is no such knob
+knob_count | 2910a127 | nothing | how many knobs the effect has | nothing | 0 for a wrong slot or no library
+knob_name | b84b6b19 | len letters at to | 0; its name | the text at to | -1 and an empty text
+knob_staged | 469166ff | nothing | its value in the patch | nothing | 0 for a wrong slot
+knob_raw | 6702f017 | slot 0 to 10 | its value in the patch | nothing | never
+synced | db247d43 | nothing | 1 when it is a time and its Sync knob is on: its value is then a number of BEATS | nothing | 0 without that knob
+knob_get | d9b48232 | nothing | its value | nothing | 0 for wrong numbers
+knob_min | 365deee2 | nothing | the least it may be now | nothing | 0 without that knob
+knob_max | 635a2e8d | nothing | the most it may be now; 10 for a time in beats | nothing | 0 without that knob
+knob_step | 250fec9b | nothing | what one click changes | nothing | 0 without that knob
+amp_knob | 1f57902a | role as the effect's table names it | the first knob with that role | nothing | -1 when it has none
+knob_at | 69761527 | nothing | which knob of effect v has its value at place at | nothing | 0 when none has
+knob_place | 94e66449 | nothing | where knob k of effect v has its value | nothing | 0 without that knob
+knob_start | b752c006 | nothing | the value it starts with | nothing | -1
+knob_range | 77103584 | 20 bytes at to | 0; range, step, start and kind of knob k of effect v | the memory at to | -1 without that effect; a wrong k gives the first knob
+nth | 8a087a02 | s texts with zeros between, more than n | the n-th | nothing | runs on for an n too large: callers limit it
+number | 68169211 | len letters at to, digits 0 to 2 | v rounded to that many digits, with its unit | the text at to | beyond 2e9 it stays there
+in_words | 5f1ed73e | unit as the effect's table says | the value as the display shows it: a word, Off, kHz, or a number with its unit | the text at to | an unknown unit gives a whole number
+in_units | 28236ea5 | see number() | the same for others | the text at to | see number()
+knob_words | 3f4e91d0 | nothing | v in the words of that knob, a note's length when it is in beats | the text at to | -1 and an empty text without that knob
+knob_text | 5aa15bf7 | nothing | its present value in words | the text at to | as knob_words()
+quick_tell | a8968136 | n 0 to 2 | the editor knows what quick knob n turns | the editor's queue | see editor_tell()
+exp_tell | 5e64d659 | nothing | the editor knows what place n of that page moves | the editor's queue | nothing for wrong numbers
+patch_touch | 69a40e90 | nothing | the patch counts as changed, or not; told once | G.changed | nothing when it is so already
+rings | 84cfcf11 | after a change of effects, knobs or switches | e_rings says which effects let their echoes ring when they go off | e_rings | never
+knob_set | 89724ae6 | v within its range | the value is in the patch and heard with the next block, unless a patch is loading | G.p.knob, G.knob | a wrong slot changes nothing
+knob_tell | f6290e5e | slot, place i | the editor knows the value | the editor's queue | see editor_tell()
+knobs_quiet | dfe2855b | nothing | while on, knob_put() does not tell the editor: it turned the knob itself | hush_ | never
+knob_put | 429db218 | main loop; mark 1 when a hand, MIDI or the editor turned it, 0 for a pedal | the value, held within the range, is heard and told; with mark the scenes and the patch know of the change; switching Sync gives the time its usual value and pedals on it its new range | G.p, G.knob, sc | nothing for a knob there is not; no number becomes the start value
+knob_part | 5fe5dd10 | part 0 to 1 | the knob stands that far along its range | see knob_put() | wrong numbers change nothing
+turned | c9b8cd71 | v a value, n clicks | where that many clicks lead; several at once go further on knobs with a long way | nothing | v for a knob without a step; may lie outside the range, knob_put() holds it
+knob_far | 777f1e9e | as turned() | the same for others | nothing | as turned()
+knob_turn | 9084367b | main loop | the knob n clicks further | see knob_put() | wrong numbers change nothing
+fx_count | 6171259f | nothing | how many effects the block has to choose from | nothing | 0 without a library or for a wrong slot
+fx_id | 2ad9ab10 | nothing | the number of effect v that never changes, as patches keep it | nothing | 0 without that effect
+fx_find | 8f6d8e04 | nothing | which effect of the block has that number | nothing | -1 when none has
+fx_now | 7c3ae5ed | nothing | the effect in the block | nothing | 0 for a wrong slot
+slot_none | 5b41d254 | nothing | 1 when the block holds the first effect of its list, which passes the sound on and is shown as None; known by its number, whatever its name in this edition | nothing | 0 for cabinet and volume, which have none
+fx_name | 11ea474e | len letters at to | 0; its name | the text at to | -1 and "?" or "Invalid"
+fx_category | c30ea9ff | len letters at to | 0; its group | the text at to | -1 and "?" or "Invalid"
+go | 30544d8d | todo 1 order, levels, switches, 2 effects too; fresh 2: only effects that changed start anew | the sound fades out and engine_apply() does it; two calls add up to the larger one | G.todo, G.fresh, G.hush; interrupts off for a moment | never
+chosen | df5da08c | v an effect of the block | the block has it with its usual values; told | G.p, G.now, sc | never
+fx_select | 90a981f5 | main loop | effect v is in the block, its cabinet with it if that is chosen; quick knobs and pedals that no longer fit are moved to its first knob; loaded behind a fade; patch changed; it is the first to go if the time does not last | G.p, G.now, G.todo, e_last | nothing for the effect that is there (by place and by number: None chosen where an unknown effect was clears its number) or wrong numbers
+load | 97ce18b1 | the sound is silent, G.run 0; slot 0 to 10 | 0; the module's code and data are at their places, caches in order, MODULE leads to it | the block's room in the three memories, MODULE | -1 for a module that is not ours or too large: the block stays empty
+engine_apply | 916237c9 | main loop | once the fade is through: order, levels, switches and, if asked for, effects as the patch says; then the sound comes back | G, the rooms, the modules' memory; the converter's input switches | waits for the next call while it fades; an effect that cannot be loaded leaves its block without one

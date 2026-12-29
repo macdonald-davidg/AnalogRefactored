@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/vocal_wah.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | c09dee6f | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch | every knob is held within its range, a part at 0 stays as built
+run0 | 7747da2d | n samples in volts at 44.1 kHz; c part 1 by design() | part 1 (filter): 6 capacitors, 2 curves (transistor junctions, diodes, limits) solved by Newton for each sample | x, c's states | the solver's steps are bounded for the block (net_left); what is no number is found by the frame
+run | d9f4a473 | n samples in volts at 44.1 kHz | filter | x, S, the block's allowance of solver steps | the frame (sdk/pedal.h) finds what is no number and begins anew

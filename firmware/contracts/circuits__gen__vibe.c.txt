@@ -1,0 +1,5 @@
+# contracts of firmware/circuits/gen/vibe.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+light | 36aec4a3 | b the light, 0 or more | each stage's conductance behind its photocell and what follows from it | X.y, X.p, X.a, X.n | a light below its least counts as that
+design | 836c1e33 | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | 17c83a6f | n samples in volts at 88.2 kHz | preamplifier, the last transistor without its saturation, which made the solver work ten times as long; out: its emitter output; and the oscillator, the lamp, the photocells and the four stages they move | x, S, X | a state that makes no sense begins at rest
+run_low | 9daf3d79 | n samples at the base rate, behind the oversampled part | output pot | x, S | never

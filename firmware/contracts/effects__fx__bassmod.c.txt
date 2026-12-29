@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/bassmod.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+tri | cb2c224a | ph the place in the wave, 2 to the 32 a turn | a triangle from -1 to 1 | nothing | never
+aim | aaf33781 | p the live knobs, q room for the levels | the levels and shares the effect glides to | q | knobs beyond their range are cut to it
+wipe | 5b0d52b6 | nothing | the effect silent, its levels kept | its lines and filters | never
+ctl | 15861a76 | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the effect from rest, at these knobs without a glide | all of its memory | never
+proc | 32590ab1 | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the effect; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and rests

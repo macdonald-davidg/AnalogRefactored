@@ -1,0 +1,180 @@
+# contracts of firmware/engine/state.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+keep | cf903bb4 | a setting in G.s was changed; main loop | settings_poll() writes the settings about 0.12 s after the last call | G.dirty | never
+view_get | a4af3270 | nothing | which home view is chosen | nothing | never
+view_set | 924d0373 | v: a home view the screen knows; not checked | the view is v, kept, the editor told | G.s.view | never; only the low 8 bits count
+sleep_get | da6a4194 | nothing | minutes until the display goes dark, 0 never | nothing | never
+sleep_set | 256957b8 | v 0 to 65535 | that is the time to sleep, kept | G.s.sleep | never
+mute_moving | b84ecbe3 | nothing | whether sound is muted while an effect moves | nothing | never
+mute_moving_set | 71e70fa0 | v 0 or 1 | set and kept | G.s.mute_moving | never
+scheme_get | 1462bbf4 | nothing | the color scheme, 0 to 6 | nothing | 0 when the flash holds a number we do not have
+scheme_set | 8df55134 | main loop | scheme n, limited to 0..6, kept | G.s.ours[2] | never
+tuner_tuning | 3077bfb0 | nothing | which tuning the tuner shows, 0 to 31 | nothing | never
+tuner_strobe | 612aee19 | nothing | 1 when the tuner shows the strobe picture | nothing | never
+tuner_tuning_set | dbea76ca | main loop | tuning n (low 5 bits) set and kept, the picture as before | G.s.ours[1] | never
+tuner_strobe_set | e4eafc41 | main loop | the picture chosen and kept, the tuning as before | G.s.ours[1] | never
+bright | 20991c9f | nothing | brightness in percent | nothing | never
+bright_set | ba541f5b | v_pwm(); main loop | the display is that bright at once, limited to 0..100, kept | G.s.bright, the backlight | never
+auto_cab | 3c0f87de | nothing | 1 when choosing an amplifier brings its cabinet along | nothing | never
+auto_cab_set | f7b1a90c | v 0 or 1 | set, kept, the editor told | G.s.auto_cab | never
+input_level | c84cd11e | nothing | -20 to 20 dB | nothing | never
+input_level_set | 100bae69 | main loop | the input's level in dB, limited to -20..20; frame.c uses it from the next block; kept, told | G.s.in_level | never
+rec_level | e237ad3e | nothing | level of the recording over USB, -20 to 20 dB | nothing | never
+rec_level_set | d57db1d0 | main loop | limited to -20..20 dB, kept, told | G.s.rec | never
+mon_level | 0e338171 | nothing | level of what the computer plays, -20 to 20 dB | nothing | never
+mon_level_set | d42678a5 | main loop | limited to -20..20 dB, kept, told | G.s.mon | never
+aux_usb | 6934edda | nothing | 1 when AUX goes into the recording | nothing | never
+aux_usb_set | 14fd4d28 | main loop | any v but 0 is on; kept, told | G.s.aux_usb | never
+input_type | 6404baa1 | nothing | guitar kind 0 to 3 | nothing | never
+input_type_set | a4f3bf02 | main loop | limited to 0..3; the input's switches follow with the next engine_apply(); kept, told | G.s.in_type, G.todo | never
+no_cab | a8023f82 | nothing | 1 when the cabinet is left out on that side (0 left, 1 right) | nothing | 0 for another side
+no_cab_set | 8954ebed | main loop | set for that side, kept, told | G.s.no_cab | another side changes nothing
+rec_wet | a504ac6f | nothing | 1 when that side of the recording carries the effects | nothing | 0 for another side
+rec_wet_set | 89f45e70 | main loop | set for that side, kept, told | G.s.rec_wet | another side changes nothing
+usb_legacy | 278e98c1 | nothing | 1 for plain stereo over USB | nothing | never
+usb_legacy_set | b0c11d7b | main loop | the pedal leaves the bus and comes back as the other device; kept | G.s.usb_mode, USB | nothing happens when it is so already; the connection to the editor is lost, in legacy for good
+bank_direct | 6a237735 | nothing | 1 when bank up and down change the patch at once | nothing | never
+bank_direct_set | 542c6ba3 | v 0 or 1 | set, kept, told | G.s.bank_direct | never
+foot_mode | acbbe0f3 | nothing | which of three footswitch layouts is in use | nothing | never
+foot_mode_set | 1ecbf938 | main loop | layout v in use, kept, told | G.s.foot_mode | v outside 0..2 changes nothing
+foot_get | 3c0fe04e | nothing | the function of place n (press and hold of eight switches, then four pairs) in layout mode | nothing | 0 (none) outside 3 x 20
+foot_function | 381a589d | nothing | the same for the layout in use | nothing | 0 outside 0..19
+foot_set | 5705f891 | f a function's number, not checked | the place has function f, kept, told | G.s.foot | a wrong mode or n changes nothing
+exp2_foot_function | 146a494b | nothing | the function of a switch at the EXP 2 jack | nothing | 0 outside 0..7
+exp2_foot_set | 53cb7ccf | f not checked | set, kept, told | G.s.foot2 | n outside 0..7 changes nothing
+exp_curve | 6d302ae1 | nothing | the treadle's curve: 0 even, 1 slow, 2 fast at the start | nothing | never
+exp_curve_set | a5c51a5f | main loop | set and kept | G.s.curve | v outside 0..2 changes nothing
+jack_mode | eb9568ea | nothing | what is plugged into EXP 1 (0) or EXP 2 (1): 0 pedal, 1 one switch, 2 two | nothing | 0 for another port
+jack_mode_set | 7a1fae55 | m not checked | set, kept, told | G.s.jack | another port changes nothing
+midi_source | abc37c85 | nothing | which MIDI input counts: 0 socket, 1 USB, 2 both | nothing | never
+midi_source_set | f75dee0e | main loop | set, kept, told | G.s.midi_src | v outside 0..2 changes nothing
+clock_source | a49f3e79 | nothing | whose clock gives the tempo, 0 to 4 (4: whichever comes) | nothing | never
+clock_source_set | dbeb754d | main loop | set, kept, told | G.s.clk_src | v outside 0..4 changes nothing
+clock_out | d66e8843 | nothing | where our clock goes: bit 0 socket, bit 1 USB | nothing | never
+clock_out_set | d2146f73 | main loop | set, kept, both bits told | G.s.clk_out | v outside 0..4 changes nothing
+midi_ch | 65530469 | nothing | the channel for 0, 1 receiving, 2, 3 sending, socket and USB; 0 all | nothing | 0 for another place
+midi_ch_set | af23e911 | main loop | limited to 0..16, kept, told | G.s.midi_ch | another place changes nothing
+midi_msg | e12a979b | 3 bytes at to | the three bytes of the user's message n | to | nothing for n outside 0..29 or to 0
+midi_msg_set | 0afa2263 | 3 bytes at from | message n set and kept | G.s.msg | nothing for n outside 0..29 or from 0
+tuner_settings | bfcf8ca7 | 4 bytes at to | byte 0 the tuner's way of listening, half word 1 the pitch of A in Hz | to | nothing for to 0
+tuner_mode_set | 98b97cbf | v 0 mute, 1 bypass, 2 through; not checked | set and kept | G.s.tuner_mode | never
+tuner_ref_set | f45bfaf4 | v in Hz; screen and editor keep it within 415 to 475, not checked here | set and kept | G.s.ref | never
+master_get | 85add526 | nothing | where the volume knob stands, 0 to 1 | nothing | never
+master_set | 52cbc9ca | callable from the main loop; the audio interrupt reads it | the volume, limited to 1, silent below 0.005 | one float at 0x2025fe5c | never
+tuner_fft_read | 261d3fa1 | 8 bytes at to | 0; note, octave, sharp and the frequency the tuner hears now | to | -1 when it hears none; to then holds the last
+tuner_on | cc716081 | nothing | the tuner listens or not from the next block | one byte at 0x2025e198 | never
+engine_get | b86f9190 | nothing | 0 silent, 1 without effects, 2 with | nothing | never
+engine_set | 0406c9ba | main loop | mode m with the next engine_apply(), faded | G.engine, G.todo | m outside 0..2 changes nothing
+eq_kind | 346384bf | k 0 to 30 | what value k of the global EQ is: 0 a switch, 1 Hz, 2 Q, 3 dB, 4 the level at the end | nothing | never
+geq_on | 479f0ed2 | nothing | 1 when the global EQ is on | nothing | never
+geq_on_set | 8825160f | main loop | on or off from the next block, kept, told | G.s.geq_on | nothing happens when it is so already
+geq_get | fa5210dd | nothing | value k | nothing | 0 outside 0..31
+geq_min | 24960b11 | nothing | the least value k may have; 19 Hz for the low cut means off | nothing | 0 from 30 on
+geq_max | 34c7a6e1 | nothing | the most value k may have; 20001 Hz for the high cut means off | nothing | 0 from 31 on
+geq_step | 71e210bc | main loop | value k moved by n steps of its own size; the two high frequencies turn the other way | as geq_put() | k outside 0..30 changes nothing
+geq_put | 40925605 | main loop | value k is v, limited to its range, kept, told; the sound follows with the next block | G.s.geq | k outside 0..30 or a v that is no number changes nothing
+geq_text | 946f4af4 | len letters at to | 0 and the value as the screen shows it, with its unit, OFF at the ends of the cuts | to | -1 outside 0..30
+loop_tempo | 94c070bd | bpm above 0 | looper and drums know the tempo and the length of a beat, counted anew | LOOP_CTL +0x39 to +0x3f | divides by zero for 0: callers keep 20 to 400
+loop_flag | 22db305b | bit 1 (in step with the beat) or 2 (drums run) | the bit is set or not, the beat counted anew | LOOP_CTL +0x38, +0x39 | never; the audio interrupt may read between the two bytes, which does no harm
+drum_tempo | a7526afa | main loop | drums and looper play at G.s.drum_bpm, the editor told | the control bytes; a tempo below 20 becomes 120 | never
+drum_pick | 0e6139c7 | main loop | genre g and style s, limited to what there is, play from the next beat | G.s.genre, G.s.style, DRUM_CTL | never
+drum_on | 3324c852 | nothing | 1 while the drums play | nothing | never
+drum_get | 7b7cbe77 | 8 bytes at to | genre, style, tempo, follow and volume as they lie in the settings | to | nothing for to 0
+drum_genre | 357ae368 | nothing | the name of genre g | nothing | the nearest one for a wrong g
+drum_style | acb5cca5 | nothing | the name of style s of genre g | nothing | the nearest for wrong numbers
+drum_styles | 1e04279a | nothing | how many styles genre g has | nothing | 0 outside 0..7
+drum_genre_set | 310fd41e | main loop | genre g with its first style, kept, told | see drum_pick() | limited to what there is
+drum_style_set | 353c6115 | main loop | style s of the genre in use, kept, told | see drum_pick() | limited to what there is
+drum_index_set | ea29e657 | main loop | pattern n of all 100, kept, told | see drum_pick() | n outside 0..99 changes nothing
+drum_index | 7c0366f3 | nothing | the pattern in use, 0 to 99 | nothing | never
+drum_on_set | 139e1326 | main loop | the drums start or stop; the looper's beat goes with them; told | G.drum_on, control bytes | nothing happens when it is so already
+drum_vol_set | cb296197 | main loop | volume v, kept, told | G.s.drum_vol, DRUM_CTL | v outside 0..100 changes nothing
+patch_tempo_tell | d7ef0f59 | nothing | the editor knows the patch's tempo | the editor's queue | see tell()
+drum_bpm_set | 67fa54e2 | main loop | tempo of the drums, limited to 20..400, kept; the patch's too when they go together | G.s, G.p.bpm, control bytes | nothing happens while they go together and a clock from outside rules
+drum_follow_set | 02dfbc3f | main loop | drums and patch share a tempo, or not; kept | G.s.follow, G.s.drum_bpm | never
+loop_get | 7b5f8b89 | 6 bytes at to | volumes of recording and playing, place, whether one long mono loop, in step, starts by itself | to | nothing for to 0
+loop_auto_set | 032a44fe | v 0 or 1 | recording starts with the first note; kept | G.s.autorec | never
+loop_rec_vol | 03356c9d | main loop | volume of what is recorded, kept | G.s.rec_vol, LOOP_CTL | v outside 0..100 changes nothing
+loop_play_vol | 5615a73c | main loop | volume of what is played, kept | G.s.play_vol, LOOP_CTL | v outside 0..100 changes nothing
+loop_place | fe6b3d14 | nothing | the looper sits before (0) or behind the effects from the next block | LOOP_CTL +4, +5 | never
+loop_place_set | 1143315f | main loop | the same, kept | G.s.post, LOOP_CTL | never
+loop_long | d7ddbc79 | nothing | when stereo differs from what the looper has, it is asked to change over | LOOP_CTL +0x48 | the looper drops its recording when it does
+loop_long_set | aefa2878 | main loop | on: one long mono loop; off: stereo, half as long; kept | G.s.stereo, LOOP_CTL | the recording is lost by the change
+loop_sync_set | e7f3ae7a | main loop | loops close on the beat, or not; kept | G.s.sync, LOOP_CTL | never
+loop_armed | 637878eb | nothing | 1 while recording waits for the first note | nothing | never
+loop_state | dbfa2452 | nothing | what the looper does: 0 empty, 1 stopped, 3 playing, 4 recording, 5 recording over it | nothing | never
+loop_half | bb7d6b0d | nothing | 1 at half speed | nothing | never
+loop_back | c7f05d4e | nothing | 1 when it plays backwards | nothing | never
+loop_do | a3f4ff9f | c 0 clear, 1 stop, 3 play (also ends a recording), 4 record, 5 record over it | the looper does it with the next block, where its state allows it | LOOP_CTL +0 | a second command within one block takes the place of the first
+loop_arm | bca17515 | main loop | recording waits for the first note, or no longer | LOOP_CTL +0xf4, +0xf8; interrupts off for a moment | never
+loop_half_set | 5b2a0927 | nothing | half speed or not from the next block | LOOP_CTL +6 | on above 1 changes nothing
+loop_back_set | 703c52db | nothing | backwards or not from the next block | LOOP_CTL +7 | never
+loop_time | ed59b502 | n in samples as the looper counts | milliseconds, with its lanes taken into account | nothing | never
+loop_length | ee4c9e0e | nothing | length of the loop in ms | nothing | 0 when there is none
+loop_ms | 305b37ae | nothing | where it plays or records now, in ms; counted down when it goes backwards | nothing | never
+vol_get | df1a60de | nothing | the patch's volume, 0 to 100 | nothing | never
+vol_set | e64d65df | main loop | volume v, told, the patch marked as changed; the scenes learn of it | G.p.vol, scenes | v outside 0..100 changes nothing
+pan_get | c3d8cbc4 | nothing | balance, -100 left to 100 right | nothing | never
+pan_set | d7a1f8b1 | main loop | balance v, told, patch changed | G.p.pan | outside -100..100 changes nothing
+tempo_get | 0762bcfd | nothing | the patch's tempo in beats a minute | nothing | never
+tempo_set | e4f288ff | main loop; from_midi 1 when a clock from outside says so | when the clock's source allows it: the tempo, limited to 20..400, for echoes and, if they go together, the drums; the editor is told in any case | G.p.bpm, G.s.drum_bpm | refused when another source rules: the editor's figure is put right
+tap | 3fb1e6d1 | the main loop, at each tap | from the second tap on that agrees with the ones before (within a fifth), the tempo is their middle over the last four, 40 to 250 | its memory of taps, tempo_set() | a gap under 0.2 or over 2 seconds begins anew
+slot_on | 57bd2558 | nothing | 1 when block s is on | nothing | 0 for a wrong s
+slots_heard | da71aa9c | G.p.on is as it shall be; which: the blocks that changed | the audio side fades them over, lamps and rings follow, the editor is told of each | G.on, the lamps | while a patch loads G.on waits
+linked | 34a573bf | a patch is loaded | 1 when page A moves the volume and page B the wah: then exactly one of the two is on | nothing | never
+allowed | 14668db1 | page 0 or 1 | the page that may be used: 0 when the wah's block is empty and the two are linked | nothing | never
+wah_gone | d57e43fa | the wah's block was just emptied | the treadle is back on the volume's page | see exp1_page_set() | nothing when it was there already
+paired | 13425f42 | on: all switches as bits | the same with only volume (page 0) or only wah (page 1) on | nothing | never
+slot_set | e57f32f0 | main loop | block s on or off, faded, told, patch changed; volume and wah, when linked, change the page instead | G.p.on, G.p.page | a wrong s changes nothing
+ctrl_on | 12e56c44 | nothing | whether CTRL c was pressed on | nothing | 0 outside 0..7
+ctrl_has | e8e6308f | nothing | 1 when CTRL c switches block s | nothing | 0 for wrong numbers
+ctrl_lit | b3cd8a19 | main loop | what the lamp and the name of CTRL c show, from its blocks as they are now: 0 all off, 1 and up: 1 + the first one that is on | nothing | -1 with no effect behind it or c outside 0..7; wah and volume linked and both behind it: only the wah counts
+ctrl_tell | 2a0679c3 | c 0 to 7 | the editor knows its state and its blocks | the editor's queue | see editor_tell()
+ctrl_press | 83201a13 | main loop | every block of CTRL c changes over, linked wah and volume keep their rule, told, patch changed | G.p.on, G.p.ctrl_on, G.p.page | c outside 0..7 changes nothing
+ctrl_has_set | 173cb479 | main loop | CTRL c switches block s, or not; told, patch changed | G.p.ctrl | wrong numbers change nothing
+order_tell | b5ff898f | a patch is loaded | the editor knows order and loop places | the editor's queue | see editor_tell()
+chain_at | a068c36c | nothing | which block is at place i of the chain | nothing | 0 outside 0..10
+chain_move | 2aeb8cd5 | main loop | the block at from stands at to, those between move up; the sound follows with the next engine_apply(); told, patch changed | G.p.order, G.todo | wrong places change nothing
+loop_pos | 441ba6be | nothing | where the effects loop leaves (0) and comes back (1) | nothing | 0 for another w
+loop_pos_set | 4c23cdb4 | main loop | moved, never past the other end; told, patch changed | G.p.loop_pos, G.todo | nothing when it does not move
+loop_level | 1cd96206 | nothing | level of send (0) or return (1), 0 to 100 | nothing | 0 for another w
+loop_level_set | 5f8f5728 | main loop | limited to 0..100, heard at once, told, patch changed | G.p.loop_level, G.loop_level | nothing when it does not change
+loop_mode | 6dd377d5 | nothing | 0 beside the chain, 1 within it; 2 more: off | nothing | never
+loop_mode_set | ca968b2a | main loop | set, heard at once, told, patch changed | G.p.loop_mode, G.loop_mode | outside 0..3 changes nothing
+loop_is_on | a0456e45 | nothing | 1 when the effects loop is on | nothing | never
+loop_switch | b28657ef | main loop | on or off, its kind kept | see loop_mode_set() | never
+quick_slot | fda2aa0f | nothing | the block quick knob n turns; 11 the volume, 12 the tempo | nothing | 0 outside 0..2
+quick_knob | 9031e1b8 | nothing | the knob of it | nothing | 0 outside 0..2
+quick_set | c2ec533a | s, k not checked | quick knob n turns that; told, patch changed | G.p.quick_* | n outside 0..2 changes nothing
+foot | be8b8353 | nothing | place n of page A, B or the jack's (2) | nothing | 0 for wrong numbers
+exp_slot | 81bc692a | nothing | the block it moves, -1 none | nothing | 0 for wrong numbers
+exp_knob | 98766415 | nothing | the knob it moves, -1 none | nothing | 0 for wrong numbers
+exp_min | e200fc24 | nothing | the knob's value at the heel | nothing | 0 for wrong numbers
+exp_max | e289be35 | nothing | the knob's value at the toe | nothing | 0 for wrong numbers
+bound | 85d5a003 | main loop; hi 0 heel, 1 toe | the end is v, limited to the knob's range, for every place of the page that moves the same knob; told, patch changed | G.p.foot | nothing when the place moves nothing
+exp_min_set | b804097c | main loop | see bound() for the heel | G.p.foot | as bound()
+exp_max_set | 1f4cb5d3 | main loop | see bound() for the toe | G.p.foot | as bound()
+exp_min_turn | 3bae78c1 | main loop | the heel's value moved by d clicks as the knob itself would move | G.p.foot | as bound()
+exp_max_turn | f4a7b246 | main loop | the toe's value moved by d clicks | G.p.foot | as bound()
+exp_set | fe6221c4 | main loop | place n moves knob k of block s, over its whole range or the range another place of the page has for it; s or k below 0: nothing; told, patch changed | G.p.foot | wrong numbers, or the same as before, change nothing
+exp1_page | 7df8a37e | nothing | the page the built-in treadle uses, 0 A or 1 B | nothing | never
+exp1_page_set | 7f85ed13 | main loop | page in use, wah and volume go on and off with it, told; the treadle's place counts for the new page at once | G.p.page, G.p.on, the knobs it moves | nothing for the same or a wrong page, or when page B has no wah to move
+exp_page_apply | 56834e56 | x 0 to 1 | every knob of that page stands where x puts it between heel and toe | the knobs in G.p and G.knob | places that move nothing are left out; a wrong page moves nothing
+exp_place | fe2bda77 | v 0 to 255 as v_adc() gives | how far the pedal is down, 0 to 1, the treadle's own angle taken out | nothing | 0 for another pedal or one that is not calibrated
+exp_start | 591da19d | panel_start(), a patch loaded; once at start | knobs stand where the pedals are; a foot already on the toe switch does not change the page | G.strong, G.pedal, the knobs | never
+exp_apply | ebee5532 | main loop, when a pedal moved | its knobs follow; pressing the treadle beyond the toe changes the page once until it comes back | G.strong, G.pedal, G.p.page, the knobs | another pedal than 0 or 1 is not heard
+exp_to | 46d93af4 | pedal 0 or 1 | the pedal's place, through the chosen curve, is in G.pedal and on the page's knobs | G.pedal, the knobs | never
+exp_store | 1eee2cc2 | measured values of heel, toe and hard press, 0 to 255 | 0; kept, a little inside what was measured | G.s.heel, toe, strong | -1 and nothing kept when they lie too close together (50 between heel and toe, 10 to the press)
+old_layout | eeba514b | a patch of ours or of any firmware since V1.0 at p, magic checked | it is in today's layout | the patch at p | nothing for version 3; a version nobody made is read as version 1
+patch_empty | 8cfa1e64 | room at p | a bare patch: the first effect of each kind, amplifier and cabinet on, volume 50, 120 beats | the patch at p | never
+patch_load | 6300566b | stores_open(); 976 bytes at to | 0; patch n as stored, else the factory's, else a bare one, in today's layout, its tempo within bounds | the memory at to | -1 for n outside 0..255
+patch_name_of | bedb9cac | len letters at to | the name of patch n, read from the flash; 0 | to | "Empty" when there is none
+patch_now | 6618c210 | nothing | the patch in use, 0 to 255 | nothing | never
+patch_changed | 5d0c4651 | nothing | 1 when it differs from what is stored | nothing | never
+patch_name | ac93ddb6 | nothing | the name of the patch in use | nothing | never
+patch_select | 8c39b3e4 | main loop | patch n is in use: told, scenes opened, its effects load with the next engine_apply() while the sound is faded, tempo and pedals follow, not marked as changed, kept as the last one; a block whose effect we do not have gets the first of its list (None, or the first cabinet) and keeps its number; no block counts as chosen last | G.p, G.now, G.s.patch, scenes, G.todo, e_last | n outside 0..255 changes nothing; changes that were not saved are gone
+patch_save | d865d0ea | main loop; name ends with a zero | 0; the patch in use, its scenes with it, is stored as n under that name and is now patch n; told | the flash, G.p.name, G.s.patch | n outside 0..255 does nothing; when the flash refuses, patch_put() (scenes.c) says so, not this
+settings_poll | a0535d36 | main loop | the settings are in the flash about 0.12 s after the last change, however many there were | record 0 of the log, G.dirty | a power cut before that loses the last changes, never the settings
+settings_apply | 99f7913f | G.s holds good settings | input, light, drums and looper stand as the settings say; drums and looper are stopped | control bytes, the light, the input's switches | never
+defaults | 39679cb0 | main loop | G.s holds the settings of a new pedal; the language stays | G.s, not the flash | never
+reset_start | d5b0f3e0 | what: 0 settings, 1 factory patches, 2 everything, 3 to 5 one footswitch layout | 0 when it goes on in steps, 100 when it is done already (layouts); told | G.reset, a layout and the settings record | 100 and nothing done for another number
+reset_step | 41b16b40 | reset_start(); called until it gives 100 | one step: a patch written or cleared, or the end; percent done, told | patches, settings, captures and own cabinets as chosen; the flash | a power cut in the middle leaves whole records, some new and some old: start it again

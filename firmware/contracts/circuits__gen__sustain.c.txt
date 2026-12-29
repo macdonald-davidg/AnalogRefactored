@@ -1,0 +1,3 @@
+# contracts of firmware/circuits/gen/sustain.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 1b06868b | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | b8e40937 | n samples in volts at 88.2 kHz | input, behind the amplifier chip, detector, one half of the wave; out: its collector current, detector, the other half, Tone, Level; and the voltage controlled amplifier and the detector's capacitor | x, S, X | a state that makes no sense is answered with 1e30, on which the frame begins anew

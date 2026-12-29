@@ -1,0 +1,10 @@
+# contracts of firmware/effects/fx/chip.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+analog | 0ea92b19 | a stage's numbers in s, a2 not all 0 | the same filter for 44.1 kHz (bilinear) | the filter at k | never for real parts
+seconds | 36f7f6ce | beat the length of a beat in ms | the delay in seconds, from the knob or the note | nothing | held within 0.02 and the most there is; longer notes are halved until they fit
+aim | 03e36736 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+filters | 846c9a7a | p the live knobs | the filters stand at the knob and version | S.b, S.filt, S.ver | never
+wipe | 4d600e6b | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+ctl | c37e2ab1 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the echoes of one delay chip from rest, at these knobs without a glide | all of its memory | never
+run | 501494cd | once a block | the medium has moved on: speed by Time, swayed | S, key_ | never
+head | 4766501b | run(); once a block | 64 samples read where the medium arrives now | the 64 numbers at o, S.j, S.f | silence where nothing was written yet
+proc | e7fbdadf | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the echoes of one delay chip; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

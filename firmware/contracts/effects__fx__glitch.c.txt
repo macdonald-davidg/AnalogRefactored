@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/glitch.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+start | bab6943d | p the live knobs | the glitcher from rest, at these knobs without a glide | all of its memory | never
+jump | 205d778f | spd a speed, 0 not | the reading head goes on from pos, faded over from the old one | ST.pos, ST.spd, S.live, ST.x | never
+ctl | e1d00aad | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the glitcher from rest, at these knobs without a glide | all of its memory | never
+proc | 04604245 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the glitcher; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

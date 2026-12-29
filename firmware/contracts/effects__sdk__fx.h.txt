@@ -1,0 +1,35 @@
+# contracts of firmware/effects/sdk/fx.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+k01 | 1cb79543 | nothing | a knob of 0 to 100 as 0 to 1 | nothing | held at the ends
+db2lin | 4bfc2ecd | nothing | the factor for db decibels | nothing | as dsp_exp2()
+hz_pole | ec7dc02e | hz above 0 | how far a one pole filter of that corner moves with each sample | nothing | never
+sec_pole | adaf582a | s above 0 | the same for a time constant of s seconds, used once each step seconds | nothing | divides by zero for s 0
+zero | f9665a4d | n numbers at x | all are 0 | the n numbers | never
+sane | dc9d8cac | n numbers at x | 1 when all are numbers and none is beyond lim | nothing | 0 otherwise: the effect then starts anew
+noise | 7d6da8f4 | seed any number | -1 to 1, by chance | the seed | never
+wave | 5fca3925 | ph an angle, a whole turn being 2 to the 32nd | its sine within 0.1 percent | nothing | never
+turns | b7180ba9 | hz * seconds below 1 | that part of a turn as wave() counts | nothing | no meaning for a turn or more
+flog2 | ae58f6f2 | x above 0 | log to the base 2, wrong by less than 2e-5 | nothing | no meaning for 0 or less
+lin2db | 0703b151 | x 0 or more | its decibels | nothing | -180 for 0
+frsqrt | 9798adac | x above 0 | 1 / sqrt(x), wrong by less than 5e-6 of it | nothing | no meaning for 0 or less
+frsqrts | 8323ff89 | n a multiple of 4, all of x above 0 | the same for n numbers | the n numbers at y | no meaning for 0 or less; n 0 would not end
+bq_low | 4e5488be | hz below fs / 2, q above 0 | a low pass of second order, 1 at 0 Hz | the filter at k | no meaning outside
+bq_high | 9fcd3f4e | the same | a high pass, 1 at the top | the filter at k | no meaning outside
+bq_band | ea1f8814 | the same | a band pass, 1 at its peak | the filter at k | no meaning outside
+bq_peak | 88ad9b86 | the same | a bell of db decibels | the filter at k | no meaning outside
+bq_run | c9f2535c | the filter at k, its memory at z | the filtered sample | the memory at z | a number that is none stays in the memory
+bq_block | 82311023 | the same, n samples at x | all filtered, in place | x, the memory at z | as bq_run()
+bq_two | 9f090f99 | two filters with their memories | the samples through both, in place | x, both memories | as bq_run()
+dot | 626e5c4e | n a multiple of 8, above 0 | the sum of the products | nothing | n 0 would not end on the pedal
+dot4 | b88d5882 | n a multiple of 8, above 0; n + 3 numbers at x | the same sum at four places of x, one after another | the four numbers at y | n 0 would not end on the pedal
+two_get | cd9a9f1c | nothing | the two numbers kept in one word | the numbers at a, b | never
+two_put | e27259af | nothing | two numbers in one word, 11 bits each and an exponent | the word at p | beyond 65504 infinity; no caller has that
+half_up | e1b58d00 | the PC's version of what the core does itself | the number of a half precision one | nothing | infinity and no number are read as the core reads them
+half_down | 0e2f9485 | the PC's version | the nearest half precision number, ties to even | nothing | infinity beyond 65504
+two_get#2 | 8deb5d3b | the PC's version | as two_get() | the numbers at a, b | never
+two_put#2 | 70c14623 | the PC's version | as two_put() | the word at p | never
+lag4 | 46fff020 | t 0 to 1 | the curve through a b c d, at t between b and c | nothing | never
+tap | a018d9f9 | a ring of mask + 1 samples, a power of two; d from 2 to two less than its length | the sample d back from the next one to be written, between samples by lag4() | nothing | another d reads something else of the ring, never outside it
+weights | f1cc9575 | t 0 to 1 | the four factors of lag4() for that t | the four numbers at q | never
+taps | 406b6ebb | n a multiple of 16; else as tap() | n samples in turn, d changing by dd each time; the last d | the n numbers at y | as tap(). Within -75 dB of tap() while d moves slowly, by tap() itself when fast
+note_ms | 6f0ce8c2 | beat: a quarter's length in ms | the length of note value v | nothing | beat is held within 100 to 3000, v within the list
+rate_hz | 885a5ea3 | lo not above hi | hertz from the knob, or from the note when it is in step with the tempo | nothing | held within lo to hi

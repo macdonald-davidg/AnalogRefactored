@@ -1,0 +1,13 @@
+# contracts of firmware/effects/filter_dist/filter_dist.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+popt | 119d9950 | v a mod knob | 1 and the knob's value held in its range; 0: the version's part stays | the number at out | never
+pick | 2cb14e73 | nothing | which entry a switch knob names; at 0 the version's own | nothing | held within the list
+jfet | 185e28ca | the stage's numbers from design() | the FET's current, without a loop | nothing | 0 when cut off
+design | 87094105 | p the live knobs, full 1: all from rest | the circuit's numbers from its parts; charges are kept when a knob moves | S | every knob is held within its range
+set_volume | 2e52bbfd | p the live knobs | the volume pot as a factor | S.vol | held at the pot's ends
+restart | 296bd269 | params the live knobs | see the function | S | never
+ctl | dbdc51aa | the main loop, the sound faded out; params the block's 15 knobs, word is not used | see the function | all of its state | never
+run_opamp | 8bc262ae | n samples | the gain stage: op-amp with its speed and its limits | x, the loop's states in S | never
+clip_loop | abd26fd7 | nd how many diodes are fitted | the clipping stage solved for each sample | x, the loop's states in S | Newton stops at MAXIT with the best there is
+run_clip | 1bcbc156 | n samples | clip_loop() for the diodes fitted | x, S | as clip_loop()
+run_jfet | d0e35e23 | n samples | the output transistor | x, its capacitors | never: solved without a loop
+proc | 22a472d7 | the audio interrupt; buf n (64) frames in pairs, params the 15 live knobs; ctl() before | the filters or parts of a knob that moved are worked out anew | buf, S | a state that is no number or far too large starts anew; switched off it does nothing; its state stays; works for any n up to 64

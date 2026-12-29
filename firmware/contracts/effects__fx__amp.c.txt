@@ -1,0 +1,17 @@
+# contracts of firmware/effects/fx/amp.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+a2_quick | 2115964f | nothing | the place of the fast memory an A2 network may use | nothing | never
+look | 51572169 | u the sum a gate got, in steps of 1/32; t a table of tables() | the gate's curve there, straight between two steps | nothing | held at the ends of the table
+rows12 | 7c371bde | 12 units; tables(), the network's numbers at b, w | the gates of a layer, each through its curve, in assembly | the numbers at a | never
+rows16 | 7b94e2bb | 16 units; as rows12() | the same for 16 units | the numbers at a | never
+rows | 28e0d69d | H 12 or 16; as rows12() | the gates of a layer | the numbers at a | never
+rows#2 | 2c62d37e | the PC's version in plain C | the same numbers, for the checks | the numbers at a | never
+own | 521e6cb2 | a layer whose units hear only themselves; H a multiple of 4 | its gates | the numbers at a | never
+cells | 544c7315 | the gates at a, H a multiple of 4 | the units' memories and outputs one sample on; s with the layer's share of the sound added | c, h | never
+bias | 9d78d987 | S.voice, S.set | Gain and Master as a shift of each gate, so that they cost nothing in each sample | bx | never
+tables | cc53571e | nothing | the curves of the gates in 512 steps | th, tg, sg | never
+voice | ce788122 | v below the number of voices | voice v plays from rest, faded in | S, ST, the network's working copies | a capture that is none of ours plays the guitar dry (capture.h)
+aim | 9be6ed99 | p the live knobs, a voice is loaded | what the block needs of them: q[0] the input, Input and what Gain adds or takes in front of the network, q[1] Volume with the loudness Gain has changed taken back | the numbers at q | every knob is held within its range; a capture below a Gain of 25 goes on along the last measured line of its loudness
+eq | 4faf6c3a | p the live knobs; all 1: jump, 0: glide | the tone controls stand or move towards the knobs | the five filters, S.eq | never
+voice_of | 80e0ec41 | nothing | the voice the knob chooses, from 0 | nothing | held within the voices there are
+ctl | ae676104 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the learned amplifiers (and, with CAPTURE, the capture player Open NAM) from rest, at these knobs without a glide | all of its memory | never
+proc | 37b3104b | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the learned amplifiers (and, with CAPTURE, the capture player Open NAM); knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

@@ -1,0 +1,4 @@
+numpy
+scipy
+capstone>=5
+# only for the plugin: ziglang; only for making the drum sounds again: soundfile

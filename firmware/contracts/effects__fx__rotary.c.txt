@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/rotary.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+targets | d56e31c4 | p the live knobs | the speeds both rotors shall reach | the numbers at hz | never
+knobs | b1457e3a | p the live knobs | what the block needs of them | the numbers at q | held within their ranges
+wipe | 5c3ab9f3 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+ctl | bbe57961 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the rotary speaker from rest, at these knobs without a glide | all of its memory | never
+rotor | 4dac3c23 | r 0 horn, 1 drum | the block of one rotor in front of both microphones, added | out, ST.y[r], S.ph[r] | never
+proc | 41900d89 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the rotary speaker; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

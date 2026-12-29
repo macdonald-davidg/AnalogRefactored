@@ -1,0 +1,9 @@
+# contracts of firmware/effects/sdk/conv.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+cv_turn | b26626c9 | w between -pi and pi | its cosine and sine | the two numbers at p | loses accuracy outside
+conv_init | a2442532 | once before anything else of conv.h | the factors all transforms use | cv8, cv4 | never
+conv64_in | 47526ab2 | conv_init(); 64 samples each at x0 (before) and x1 (now) | their transform, 64 complex numbers, pairs of bins step apart | X | never
+conv64_out | 8d77880c | conv_init(); 64 complex numbers at Y | the 64 new samples | y | never
+conv16_in | 836ec1b0 | as conv64_in() for 16 | the same for 16 | X | never
+conv16_out | 6f4b5871 | as conv64_out() for 16 | the same for 16 | y | never
+conv_ir | f49d4d98 | conv_init(); P * B taps at h, B 64 or 16 | the filter's parts, transformed, the scale taken in | H | never; takes long: for a start or a change of filter
+conv_mac | a9ad2f69 | P even, both above 0 | for each pair of bins the sum over all parts | Y | P or pairs 0 would not end on the pedal

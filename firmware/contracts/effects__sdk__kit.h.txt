@@ -1,0 +1,16 @@
+# contracts of firmware/effects/sdk/kit.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+net_opsat | 2654a374 | net_begin(); nodes by number, mid a node at half the supply | an op-amp that stops within some 10 mV of mid +- swing | W: one node, one port | the netlist's sizes are not checked here: kit.py counts them
+net_var | 02d7e352 | as above | a resistor the module turns while it plays (g in mS at the start) | W: one port | as net_opsat()
+net_fet | e3c39658 | pol 1 N, -1 P channel | a field effect transistor in both of its regions, as two half parabolas | W: two ports | as net_opsat()
+net_bjta | 2901cc7f | pol 1 NPN, -1 PNP; bf above 0 | the base-emitter part of a transistor | W: one port | as net_opsat()
+net_bjtc | 02ff666d | the same transistor given to net_bjta() | its collector junction; put last, so that it costs nothing while it is off | W: one port | as net_opsat()
+k_lin | 9edc0cf5 | nothing | a knob of 0 to 100 as 0 to 1 | nothing | held at the ends
+k_alog | 0c5184ad | nothing | a volume pot's way, 0 to 1 | nothing | held at the ends
+k_rlog | 5edfb07f | nothing | the same from the other end | nothing | held at the ends
+k_pw153 | 4b3e142e | x above 0 | x to the power 1.53 | nothing | no meaning for 0
+k_powb | ff141006 | b above 0 | b to the power x | nothing | as fexp2()
+k_powm | 5980d227 | x above 0 | x to the power -0.8 | nothing | no meaning for 0
+k_min | 377204f6 | nothing | the smaller | nothing | never
+k_max | b9d8d2f0 | nothing | the larger | nothing | never
+k_ifgt | 2612501b | nothing | x when a is above b, else y | nothing | never
+k_par | 4064e68d | nothing | two resistors side by side | nothing | one of 0 counts as not there

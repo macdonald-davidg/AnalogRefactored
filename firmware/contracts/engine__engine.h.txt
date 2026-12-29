@@ -1,0 +1,2 @@
+# contracts of firmware/engine/engine.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+absf | 4eef080e | a number | its size without the sign | nothing | never

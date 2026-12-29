@@ -1,0 +1,13 @@
+# contracts of firmware/engine/tuner.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+e_log2 | c51a3327 | v above 0 | log to the base 2, exact to about 1e-7 | nothing | no meaning for 0 or less
+exp2_ | 87016ebe | v -126 to 127 | 2 to the power v | nothing | no meaning outside
+sin_ | b4ca8dc8 | a within about -pi to pi | sine, exact to a double's last few digits | nothing | loses accuracy outside
+cos_ | 74f639b8 | as sin_() | cosine | nothing | loses accuracy outside
+angle | 9b0bd08b | two numbers, not both 0 | the angle of the point (re, im) in turns, -0.5 to 0.5 | nothing | 0 or so for both 0
+window | 0f1fb244 | k 0 to 2; n samples before end lie in the ring; f in turns a sample | ph[k]: the phase of that frequency there, against a wave that runs on through all windows | ph | never
+wrap1 | 8fe29058 | a a number of turns | the same angle, -0.5 to 0.5 | nothing | never
+between | a459eda3 | i 0 to 224, e 0 to 7 eighths | the curve between its points | nothing | never
+peak | 5964df08 | i within the curve, room at h | where within a step of i it is highest, and at h how high | the number at h | never
+result | 12f5c198 | f the pitch in turns a sample at 5512.5 Hz | the shown pitch follows, calmly when it holds, at once when it jumps twice | show, prev, good, bad, silent | one stray value is left out
+e_tuner | 9c05b0bf | the audio interrupt, once a block while it listens; in 64 frames in pairs (left counts), ref the A in Hz | every 32 blocks a new pitch; note, cents and Hz stand in TUNE_OUT and for tuner_now() | the tuner's state, TUNE_OUT | ok is 0 until two windows in a row agree, and after four without a pitch; below -90 dB it does not listen
+tuner_now | 3b80e013 | room at p | the last result | the memory at p | never; may be read while it is written: the next picture puts it right

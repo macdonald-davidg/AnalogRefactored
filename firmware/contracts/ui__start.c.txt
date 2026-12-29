@@ -1,0 +1,3 @@
+# contracts of firmware/ui/start.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+memcpy | 0936c09a | n bytes at both, not overlapping | d, n bytes copied, by words where both are aligned | n bytes at d | never
+memset | 738f6337 | n bytes at d | d, all n bytes c | n bytes at d | never

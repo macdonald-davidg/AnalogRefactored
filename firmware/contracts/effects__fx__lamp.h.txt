@@ -1,0 +1,3 @@
+# contracts of firmware/effects/fx/lamp.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+dual_lamp | 7cde120b | v volts at the lamp's driver | log2 of the frequency where the stages stand, by the photocell's data sheet | nothing | held within 0 and 0.8 V
+dual_feed | 712fa37b | f 0 to 1 | the feedback pot's gain | nothing | never

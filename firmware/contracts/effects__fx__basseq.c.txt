@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/basseq.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 6a0a299d | S.at holds knobs within their range | the filters for them; S.on: which of them do something | S.k, S.on | never
+aim | 457fcd5d | p the live knobs, q room for the levels | the levels and shares the equalizer glides to | q | knobs beyond their range are cut to it
+ctl | eb1b279f | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the equalizer from rest, at these knobs without a glide | all of its memory | never
+proc | 661bd9ec | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the equalizer; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and rests

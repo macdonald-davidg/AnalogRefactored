@@ -1,0 +1,8 @@
+# contracts of firmware/effects/fx/polyoct.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+filters | eea3dcf5 | b a multiple of 3 | three bands of the bank for 16 samples | A, B, ST.y | never
+half_way | 3c3e56f9 | x cosines | cosines of half the angle, the sign carried on by f | y | never
+band | ea5d4872 | filters() | the octaves of band b added to the output | OUT, ST | never
+wipe | be4d82b3 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+aim | e6a9c36d | p the live knobs, q room for the levels | the levels and shares the bank glides to | q | knobs beyond their range are cut to it
+ctl | 5d2e1aee | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the polyphonic octaves from rest, at these knobs without a glide | all of its memory | never
+proc | 7c12a30f | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the bank; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and rests

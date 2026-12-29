@@ -1,0 +1,64 @@
+# contracts of firmware/ui/more.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+faster | da64e2a7 | nothing | v, by times as much from four clicks at once on | nothing | never
+head | 93ed8e66 | texts end with a zero | title and a word beside it | the frame buffer | never
+hints | 2b7fca21 | texts end with a zero; "" for none | three tabs at the lower edge | the frame buffer | never
+decibel | 1649cb99 | -20 to 20 | t shows a ring from the middle with dB | the item t | never
+yes | e31a11b4 | nothing | t shows the word for on or off | the item t | never
+foot_name | 09f07205 | 16 bytes at to | what a footswitch can do, in words; f | to | "None" for an unknown one
+foot_step | ba882f02 | d 1 or -1; kind 0 press, 1 hold, 2 pair | the next function that may be there | nothing | begins anew from None for an unknown one
+channel | 043ab6ac | nothing | t shows Off, All or the channel | the item t | never
+setup_item | 45083cf5 | i 0..2 | the i-th item of the page on show, name and value; the Input page also tells the load the kind of guitar chosen puts on the pickup | t | an unknown page: an empty item
+setup_turn | 2b06c876 | i 0 to 2 | that setting has moved | see its function in state.c | nothing where there is nothing
+draw_setup | 505965f6 | from frame() | the page of Setup | the frame buffer | never
+setup_event | dc0717dc | from on_event() | pages, settings, PARA opens what lies behind | spg, the settings, the screen | 1 for what it does not want
+setup_create | caf71e20 | from screen_go() | the page that was open when we come back from one behind it, else the first | spg | never
+setup_run | 1a496c11 | 25 times a second | drawn | see frame() | never
+draw_feet | 2b19d0a2 | from frame() | what all switches and pairs of the set in use do | the frame buffer | never
+feet_event | f94784ad | from on_event() | choosing a switch, its functions, the set, resetting it after a second press | the settings, fsel, fask | 1 for what it does not want
+feet_create | dd1f9c22 | from screen_go() | the first switch is chosen | fsel, fask | never
+feet_exit | d2187f87 | nothing | the names on the home screen are read anew | bank_of | never
+feet_run | 39219a43 | 25 times a second | drawn | see frame() | never
+lg2 | 519a6d38 | x above 0 | its log to the base 2, enough for a picture | nothing | no meaning for 0 or less
+ex2 | 3573a64c | x -126 to 127 | 2 to the power x, enough for a picture | nothing | no meaning outside
+warp | d0448aaf | f 0 to below 22050 | tan(pi f / 44100) | nothing | grows without end near 22050
+shape | ffa01f7d | kind 0 low cut, 1 high cut, 2 bell, 3 low, 4 high shelf; x place over the band's own frequency; q above 0 | the band's gain there in dB | nothing | never below about -90 dB
+curve | 86b7d8be | gs holds the EQ's values | the whole EQ's gain at f in dB | nothing | never
+geq_item | 3e62d4a7 | i 0 to 2, room at k and n | which value of the EQ the knob turns and its name | the values at k, n | -1: nothing; -2: the switch
+draw_geq | 46eb478c | from frame() | the curve, the band's three values, the tabs | the frame buffer, gs | never
+geq_turns | 54555946 | nothing | how many steps v clicks are: more at high frequencies | nothing | at least 1 a click
+geq_event | 39af776a | from on_event() | bands, values, on and off, leaving; a shelf comes on when it is turned | the settings, gb | 1 for what it does not want
+geq_create | c61bfabe | from screen_go() | the first page | gb | never
+geq_run | 79e065d7 | 25 times a second | drawn | see frame() | never
+draw_cal | 3b659fea | from frame() | what to do with the pedal now, and where it stands | the frame buffer | never
+cal_event | f841d963 | from on_event() | heel, toe and hard press are measured in turn, then stored | cstep, cok, the settings | when the ends are too close it says so and the old ones stay
+cal_create | 978da89c | cal_pedal 0 or 1 | the first step, from where the pedal stands | c* | never
+cal_run | dc08d93b | 25 times a second | drawn | see frame() | never
+draw_reset | 0162cb4b | from frame() | the choice, the question, the progress, the end | the frame buffer | never
+reset_event | 7ff227c9 | from on_event() | nothing is reset before "Yes" was chosen and pressed; the volume is down meanwhile | rsel, rstate, the volume | while it works no key does anything
+reset_create | cbf39e68 | from screen_go() | the choice | rsel, rstate, ryes | never
+reset_run | 2a64c24c | 25 times a second | a step of the resetting each time, then drawn | see reset_step(), the volume | see reset_step()
+draw_drums | 8e0134b2 | from frame() | kinds, styles, tempo, volume | the frame buffer | never
+drums_event | d1a16d3d | from on_event() | style, kind, tempo, volume, leaving | the settings | 1 for what it does not want
+drums_create | 2e66e230 | from screen_go() | the drums' screen is on show | the shared parts of ui.c | never
+drums_run | 927a5cb6 | 25 times a second | drawn | see frame() | never
+clock_text | a5f5e6dc | 12 bytes at to | m:ss.t | to | never
+loop_max | fd468787 | 8 bytes at to | the longest loop in seconds as the settings are | to | never
+loop_item | e5f95ee4 | i 0 to 2 | what stands above that knob | the item t | never
+draw_loop | d3efee08 | from frame() | state, time, bar, settings, what each footswitch does now; empty and recording: how many seconds are left of how many, red under ten; else the loop's length of what fits | the frame buffer | never
+loop_lamps | e6817f03 | once a frame | the lamps show state, tempo and drums, sent only when they change | the lamps, l* | never
+loop_event | 459ed9b5 | from on_event() | the eight switches and the knobs do what the screen says | the looper, the settings | 1 for what it does not want
+loop_create | 434a80ee | from screen_go() | the looper's screen, its lamps | l*, the lamps, ctx | never
+loop_run | 08f6fea5 | 25 times a second | lamps and picture | see those | never
+msg_send | 9aa2d808 | pg9 0 to 8 | its three messages are sent | the MIDI outputs | those with channel 0 are left out
+draw_midi | 4bad4dc7 | from frame() | the page's three messages | the frame buffer | never
+midi_leave | a85421f0 | nothing | the screen before is on show; 0 | the screen | home when that was saving
+midi_event | ae04f906 | from on_event() | pages, messages, their values; a switch sends its three, the treadle those of page 9 | the settings, the outputs | 1 for what it does not want
+midi_create | 6e615c84 | from screen_go() | the first page, all lamps in one color | mpage, mmsg, mexp, lamps, ctx | never
+midi_exit | 8b31dfe5 | nothing | the treadle's knobs stand where it is | see exp_apply() | never
+midi_run | 082c11f9 | 25 times a second | drawn | see frame() | never
+draw_start | 93b21140 | from frame() | the start picture, blocks lighting up in turn | the frame buffer | never
+start_event | 7986737a | from on_event() | the volume knob is remembered; SAVE and BACK held (1.5 s): the hardware check (check.c) instead of the home screen; all else does nothing | svol, the screen | never
+start_create | 6016dc79 | the first screen | events bound, the time begins | st0, svol, slit, binds | never
+start_run | 4c679e8c | 30 times a second | drawn; home after 3.6 seconds | the screen | never
+start_exit | 73f165f0 | the first patch is loaded | pedals count from where they stand, the sound comes on at the knob's volume | see exp_start(), engine_set(), master_set() | never
+more_register | 46775068 | from ui_register() | these screens have their places | the table of panel.c | never

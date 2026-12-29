@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/foam_drum.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+speed | 8eeeb168 | nothing | how fast the drum shall turn, in Hz | nothing | 0: stopped
+aim | fd765469 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+wipe | 3c275e26 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+ctl | e37b3900 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+proc | bbe7e9a8 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

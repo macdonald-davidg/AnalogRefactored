@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 David G MacDonald -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blank Board</title>
+<link rel="stylesheet" href="../../editor/style.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header id="top"><h1>Blank Board</h1><button id="undo" title="Ctrl Z">Undo</button><button id="redo" title="Ctrl Y">Redo</button><span class="grow"></span><span id="facts" class="dim small"></span><button id="boards">Boards</button><button id="open">Open a file</button><button id="clear">Clear</button></header>
+<div id="say" role="status" hidden><span id="sayt" class="grow"></span><button id="sayx">Close</button></div>
+<div id="desk">
+<aside id="shelf" aria-label="Everything you can put on the board"><input id="find" type="search" placeholder="Search" aria-label="Search"><div id="kinds" class="filters"></div><div id="shelflist"></div><button id="mine">Load a NAM or IR file</button></aside>
+<div id="work">
+<div id="floorrow"><div id="inend" class="end"></div><div id="floor" role="list" aria-label="The board, first to last"></div><div id="outend" class="end"></div></div>
+<div id="panel" class="panel"></div>
+</div>
+</div>
+<script src="../../editor/gp2.js"></script>
+<script src="../../editor/ir.js"></script>
+<script src="../../editor/a2.js"></script>
+<script src="../../editor/catalog.js"></script>
+<script src="../../editor/kit.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# contracts of firmware/circuits/gen/squash.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 149170c3 | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | fd345116 | n samples in volts at 88.2 kHz | input buffer and both amplifier inputs; out: their difference, detector on the emitter side; out: its collector current, detector on the collector side, output; and the transconductance amplifier, and the detector that charges the capacitor its gain hangs on | x, S, X | a state that makes no sense is answered with 1e30, on which the frame begins anew

@@ -1,0 +1,9 @@
+# contracts of firmware/effects/stack/stack.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+clear_state | c2f84c93 | nothing | the filters are silent | S.z (Dyn EQ: also the follower) | never
+clampf | 14bdc718 | lo not above hi | x held within lo and hi | nothing | not a number gives lo
+audio_taper | 3a1ef2bb | x 0 to 1 | an audio pot's way, 0 to 1 | nothing | never
+design | 8d20fcea | p the live knobs, full 1: all from rest | the circuit's numbers from its parts; charges are kept when a knob moves | S | every knob is held within its range
+update | ef3f99e8 | full 1: all | what hangs on knobs that moved is worked out anew | S.p and the filters | every knob is held within its range; nothing moved: nothing done
+level_of | c00eb53e | params the live knobs | the Level knob as a factor | nothing | held within +-15 dB
+ctl | 31818294 | the main loop, the sound faded out; params the block's 15 knobs, word is not used | the tone stack from rest, at these knobs without a glide | all of its state | never
+proc | 854fcc33 | the audio interrupt; buf n (64) frames in pairs, params the 15 live knobs; ctl() before | the block played through the tone stack; the filters or parts of a knob that moved are worked out anew | buf, S | a state that is no number or far too large starts anew; switched off it does nothing; its state stays; n as given

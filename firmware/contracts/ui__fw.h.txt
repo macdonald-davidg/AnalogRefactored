@@ -1,0 +1,11 @@
+# contracts of firmware/ui/fw.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+level_take | c5ae609d | the PC's version | the level the simulator was given | nothing | never
+over_take | ffe4d7ed | the PC's version | 1 when that level is over the end | nothing | never
+input_take | 38857637 | the try-out page only | half of what the output meter is given, never over | *over | never
+peak_take | 3274cb87 | the try-out page only | 88 for DST, else 0 | nothing | never
+cpu_now | d8cf7d83 | the PC's version | the load the simulator was given | nothing | never
+cpu_top | 21670722 | the PC's version | the highest load since the last anew | its memory | never
+over_take#2 | 5659963d | main loop | 1 when a side went over the converters' end since the last call | e_over is 0 again | an overload between reading and clearing is lost, the next block tells again
+level_take#2 | b42bbdf3 | main loop | the highest level since the last call, 1 the converters' end | e_peak is 0 again | as over_take()
+cpu_now#2 | 930a3990 | nothing | what the last block of sound took, in percent | nothing | never
+cpu_top#2 | 47cb85c0 | nothing | the most a block took since the last call with anew, in percent | the figure at 0x2025f368 when anew | never

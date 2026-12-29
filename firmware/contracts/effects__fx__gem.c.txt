@@ -1,0 +1,3 @@
+# contracts of firmware/effects/fx/gem.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ctl | e56f3497 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+proc | 88925264 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

@@ -1,0 +1,9 @@
+# contracts of firmware/effects/fx/harmony.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | 81662d82 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+shift | 3971f6dd | S.note the note heard | how many half tones the voice stands above it, within the key | nothing | 0 where the version has fixed steps
+aim | c1f094b2 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 9491a516 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the harmonies from rest, at these knobs without a glide | all of its memory | never
+match | 66928f78 | places in the line, from, lo to hi samples back | the place between lo and hi where the wave fits the one at from best | its scratch arrays | the best there is; the cross-fade hides the rest
+find | 6086d299 | once a block | a quarter of the search for the note; every fourth time S.note | B, S.lag, S.note | the old note stays when nothing is clear
+speak | 348d3e11 | busy 1: another voice searches in this block | a block of voice v, to half tones away; 1 when it searched | y, v | never
+proc | 4ca3b43e | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, key the guitar before the chain, beat the length of a beat in ms; ctl() before | the block played through the harmonies; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/vibrato.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+sine | 44604e77 | x 0 to 1 in turns | its sine | nothing | never
+design | 129c8887 | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | 2ddbf2b9 | n samples in volts at 88.2 kHz | input and pre-emphasis, filter in front of the delay chip, first filter behind it, second filter, de-emphasis, output; and the oscillator, its Rise Time and the delay chip as a line | x, S, X, line, asleep | a state that makes no sense begins at rest

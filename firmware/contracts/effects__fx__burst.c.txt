@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/burst.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | f4410f37 | nothing | up to some more samples of the long memory are cleared; S.clean says how far it got | its own memory | never
+design | f6979416 | p the live knobs | everything the block needs that depends on them; worked out only when one moved | the numbers it keeps | every knob is held within its range
+ctl | 7a0ff20b | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the reverbs that are no rooms from rest, at these knobs without a glide | all of its memory | never
+proc | 52e332ee | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the reverbs that are no rooms; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

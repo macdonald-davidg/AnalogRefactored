@@ -1,0 +1,7 @@
+# contracts of firmware/effects/sdk/eq.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+dsp_log2 | e20d0436 | nothing | log to the base 2, wrong by less than 3e-9 before rounding | nothing | -126 for 0, less, too small or no number
+eq_tan_half | 2412c1ee | f 0 to below fs / 2 | tan(pi f / fs) | nothing | grows without end near fs / 2
+dsp_peaking_cq | ccb55164 | as dsp_peaking() | a bell whose width does not change with its gain, cut and boost mirror images | the filter at k | as dsp_peaking()
+dsp_shelf | 38aeeb69 | f0 below fs / 2; high 0 or 1 | a low or high shelf with half its decibels at f0 | the filter at k | as dsp_peaking()
+eq_peak_db | 7f1e9718 | om a frequency over the bell's own (as tangents), q above 0, A from dsp_db_to_A() | the bell's gain there in dB | nothing | never within those ranges
+eq_shelf_db | ff2e703c | the same for a shelf | its gain there in dB | nothing | never within those ranges

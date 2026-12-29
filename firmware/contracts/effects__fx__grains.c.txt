@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/grains.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 7d8694c0 | p the live knobs, q room for the levels | the levels and shares the cloud glides to | q | knobs beyond their range are cut to it
+wipe | bb21a6c9 | S.clean words are clean already | up to some more words of the line cleared | line, S.clean | nothing left: does nothing
+rest | e9183077 | params the live knobs | no piece playing, levels at the knobs, the line to be cleared | all of its memory but the line | never
+ctl | e475ee5e | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the cloud from rest, at these knobs without a glide | all of its memory | never
+start | f721e0ad | g a place without a piece, p the live knobs | a new piece in it: length, place, speed, direction, side | g, S.seed, S.step | a place too near to the end of the line is moved
+proc | 03006118 | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the cloud; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and rests

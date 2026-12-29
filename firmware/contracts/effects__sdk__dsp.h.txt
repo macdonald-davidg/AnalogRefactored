@@ -1,0 +1,9 @@
+# contracts of firmware/effects/sdk/dsp.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+dsp_bits | a48a4d06 | nothing | the 32 bits of the float | nothing | never
+dsp_float | 6c44dbf6 | nothing | the float with these bits | nothing | any bits are taken, those of no number too
+dsp_finite | 172615b0 | nothing | 1 for a number, 0 for infinity and no number | nothing | never
+dsp_exp2 | c9806769 | nothing | 2 to the power x, wrong by some 1e-7 of it | nothing | 0 below -126, held at 127; no meaning for no number
+dsp_db_to_A | d28cc313 | db the gain of a bell or shelf | the A of the usual formulas, 10 to the power db / 40 | nothing | as dsp_exp2()
+dsp_sincos | 331769ff | w 0 to pi | sine and cosine, wrong by less than 1e-8 before rounding | the numbers at s and c | loses accuracy outside
+dsp_peaking | a3c00fdd | f0 below fs / 2, q above 0 | a bell filter at k, ready to run | the filter at k | no meaning outside those ranges
+dsp_tdf2_run | 80a01ac3 | a stable filter at k, its memory at z | the filtered sample | the memory at z | a number that is none stays in the memory: the caller looks for it

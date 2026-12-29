@@ -1,0 +1,3 @@
+# contracts of firmware/circuits/gen/bass_grind.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 325306ed | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y | every knob is held within its range, a part at 0 stays as built
+run | 55de287c | n samples in volts at 88.2 kHz | input buffer; its output is also the clean path, JFET stage with a JFET as its load, notch, Attack, op-amp, Drive, CMOS inverter, Grunt, Era and the low-passes, output | x, S, the block's allowance of solver steps | the frame (sdk/pedal.h) finds what is no number and begins anew

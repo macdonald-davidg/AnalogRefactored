@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/bass.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 997c21bf | p the live knobs, q room for the levels | the levels and shares the bass effect glides to | q | knobs beyond their range are cut to it
+glide | c2a5f5ac | p the live knobs | the filters a share of the way nearer to their knobs; all: at them | S.k, S.at | knobs beyond their range are cut to it
+ctl | 9c31f955 | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the bass effect from rest, at these knobs without a glide | all of its memory | never
+bend | 66d5eebb | any number | v pressed softly into -1 to 1 | nothing | never
+proc | bda63b65 | the audio interrupt; buf 64 frames in pairs, params the live knobs; ctl() before | the block played through the bass effect; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and rests

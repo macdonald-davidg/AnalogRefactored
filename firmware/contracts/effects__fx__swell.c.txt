@@ -1,0 +1,4 @@
+# contracts of firmware/effects/fx/swell.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+start | 5d72f821 | p the live knobs | the slow attack from rest, at these knobs without a glide | all of its memory | never
+ctl | e1d00aad | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the slow attack from rest, at these knobs without a glide | all of its memory | never
+proc | e49f06c8 | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the slow attack; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and rests

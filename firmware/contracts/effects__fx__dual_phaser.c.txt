@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/dual_phaser.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 723565d9 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 6aa4ed0c | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+row | d0e2af48 | a, b the sweep at the block's start and end (log2 Hz) | the block through that many stages, its feedback solved exactly | o, the chain at c | never for a feedback below 1
+triangle | 4d5d5e03 | nothing | a triangle, -1 to 1 | nothing | never
+proc | 58c313cf | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/quack.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ctl | 25b707d1 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the envelope filters from rest, at these knobs without a glide | all of its memory | never
+net | dee44f8f | range 0 to 2 | the Micro V's linear part, solved for the knobs | S.m | never for real parts
+micro | 81fc03f9 | net(); n samples at twice the rate, ib its control current | the Micro V's filter | y, ST.c, ST.x | never
+wien | 944e50b0 | g, gain of the filter as they move | the second circuit's filter with its limits | y, ST.c | never
+ladder | 1b133c14 | the same | the third circuit's four stages | y, ST.c | never
+proc | a45b30af | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the envelope filters; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

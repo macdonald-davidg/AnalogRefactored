@@ -1,0 +1,3 @@
+# contracts of firmware/circuits/gen/chorus.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | ab3a373a | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | 41d79e84 | n samples in volts at 88.2 kHz | input and pre-emphasis, filter in front of the delay chip, filter behind it, mixer; IN is dry + wet as currents into 47 k; and the oscillator and the delay chip as a line, read between samples | x, S, X, line | a clock that makes no sense begins at 0; what is no number is not written into the line

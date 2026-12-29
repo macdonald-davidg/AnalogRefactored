@@ -1,0 +1,10 @@
+# contracts of firmware/engine/drums.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+rd | d4c657c0 | nothing | 0 to 65535, by chance enough for drums | rnd | never
+hit | 8b453606 | the audio interrupt; v a voice letter's number, loud 0 to 3, wait in samples, exact: no human variation | that sound starts then, in a strength near the one asked for, never the same recording twice in a row if there are several; hi-hats silence each other, at most two of a kind ring | one voice of V, turn | nothing when the sounds are not ours or have no such letter; with all 14 voices busy the one nearest its end gives way
+sat16 | 8bd34efb | y a whole number | y held within 16 bits | nothing | never
+sat16#2 | 3f58da26 | y a whole number; the pedal's version, one instruction | y held within 16 bits | nothing | never
+unpack | 913d1adc | v a voice with sound left | its next 32 samples stand in b | v, 33 bytes further on | never; b is right only from the start of a sound on
+drums_beat | ee7fb52c | nothing | quarter notes since the bar began, -1 when no drums play | nothing | -1
+drums_nudge | 7133de84 | the audio interrupt | the drums stand that much further on; a jump leaves out the hits it passes, a small step does not repeat any | pos, next | nothing when no drums play
+drums_block | ac50a59a | once a block; mix 64 frames in pairs | the drums are added to mix: hits on the sample, swing, a fill each eighth bar; started, stopped and changed as the control bytes say | mix, the drums' state | silence with sounds that are not ours
+e_drums | 2fe88d39 | out 64 numbers | silence: the drums are mixed elsewhere; kept for its old address | the 64 numbers at out | never

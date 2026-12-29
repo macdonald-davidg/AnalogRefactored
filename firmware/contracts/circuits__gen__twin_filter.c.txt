@@ -1,0 +1,5 @@
+# contracts of firmware/circuits/gen/twin_filter.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+rest | 9d593ca5 | f a filter | it is still, its resistance where Y has it | f | never
+peak | 1289d00b | g its two resistors now, gx what lies beside them; Y | a sample through one of the two sharp filters, solved exactly, held at the op-amp's limits | f | never
+design | 0340d28d | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | ee3b74c5 | n samples in volts at 88.2 kHz | input, output; and the envelope and the two filters it moves, between the stages | x, S, X | a state that makes no sense begins at rest

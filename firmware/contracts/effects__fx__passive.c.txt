@@ -1,0 +1,8 @@
+# contracts of firmware/effects/fx/passive.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+at | 7c7e6b0d | nothing | a switch knob's position | nothing | held at the ends
+logpot | 2fe6e51a | nothing | a volume pot's way, 0 to 1 | nothing | held at the ends
+design | fade3d9a | p the live knobs | everything the block needs that depends on them, from the coils and capacitors fitted to the maker's curves; worked out only when one moved | the numbers it keeps | every knob is held within its range
+gains | 4ea98d50 | p the live knobs | gain into and out of the amplifier | the two numbers at q | never
+ctl | 88d42bba | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+round_off | 01438b2b | nothing | the amplifier: straight to three quarters of its top, then bending | nothing | never beyond its top
+proc | e5cd6b69 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

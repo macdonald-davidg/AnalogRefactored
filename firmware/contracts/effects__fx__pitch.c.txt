@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/pitch.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | 8ca2b29a | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+semis | 510aed29 | nothing | half tones from pedal, heel, toe and fine | nothing | held within +-24 and half a tone
+aim | cc2eb94b | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 4c0d5961 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the pitch pedal from rest, at these knobs without a glide | all of its memory | never
+match | a8625e22 | places in the line, from, lo to hi samples back | the place between lo and hi where the wave fits the one at from best | its scratch arrays | the best there is; the cross-fade hides the rest
+proc | d13555ff | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the pitch pedal; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

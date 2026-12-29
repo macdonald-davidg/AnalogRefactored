@@ -1,0 +1,24 @@
+# contracts of firmware/engine/panel.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ui_post | f93e4ed2 | from anywhere, interrupts too | the event waits for ui_poll(), in order | ev_, ev_in; interrupts off for a moment | with 64 waiting it is lost
+screen_register | e415e98b | id 0 to 31, functions as they are called here | that screen exists | scr | another id is not taken
+screen_binds | 2cf9c221 | n events at t; from the screen's make | the screen on show hears these first | local | more than 128 are cut
+screen_rate | 27a48b74 | nothing | screens run hz times a second | every | 10 for 0 or less
+screen_before | 104669bf | nothing | the screen that was on show before this one | nothing | never
+common_binds | 8056c495 | n events at t; once at start | what no screen wants goes to these | common | more than 256 are cut
+common_run | b9616c0d | f lives for ever | f runs before each round of a screen | layer | never
+screen_go | 804a73f0 | main loop | the old screen has left, screen id is made with arg and on show | NOW, before, local, the screens' shared memory | nothing for the screen on show, a wrong id or one that is not registered
+screen_back | 0d9a51f8 | main loop | the screen before is on show | see screen_go() | see screen_go()
+screen_first | 78c43f79 | once at start | screen id is on show, nothing was left | NOW, before | never
+find | 94a669a0 | n binds at t | 0 when a function took the event, 1 when its place is taken without one or it did not want it, 2 when nobody has it | what the function touches | never
+ui_poll | fc01f195 | main loop | all events are handed out in order; the layer below and the screen have run if it is time | what they touch | never
+said | 15b278e7 | the timer interrupt; k a key, 0x80 more for a pair | the event is posted under the key's number, the display stays awake | the events, quiet_ | see ui_post()
+key_step | a0d31b65 | the timer interrupt, every 10 ms for a key that is or was down | pressed (after 30 ms), held, repeating, let go, alone or as a pair with its neighbor, each told once. Footswitches make a pair within 0.18 s, BACK and SAVE within a second | key_[k], and its partner's | never; a press under 30 ms does not count
+turned_by | 5a1ce2bb | every 0.1 s; i 0 to 3 | clicks since the last time, 4 counts each; a knob that stopped between two clicks for a second is put on the nearer one | enc_[i] | never
+lit_ | 34b815d4 | n below LAMPS | its pins stand for that color with the next v_shift() | the outputs' memory | never
+led | b04850b6 | n 0 to 18, color 1 red + 2 green + 4 blue; blinks 0 steady, 65535 for ever; rate: at 60 one change in half a second | the lamp does so | lamp[n], the outputs' memory; interrupts off for a moment | another n changes nothing
+lamps_step | a1b1cc87 | the timer interrupt; ms since the last call | blinking lamps go on | lamp, the outputs' memory | never
+display_on | 9a49dfa7 | from the timer interrupt, or at start before it runs | the display is lit or dark | output 43 | never
+panel_scan | 4778a6b3 | the timer interrupt, every 10 ms; v_shift() has nobody else then | keys, knobs, pedals that moved are posted, lamps blink, the display goes dark after the time set and comes back at any touch | what those touch | never
+clock_tick | c7b74640 | the second timer's interrupt | a tick is sent where wanted, 24 to the beat, the next one timed so that no part of a tick is lost over time | the outputs, the timer | never; tempo is kept above 0 by state.c
+start_leave | 16b2734f | the start picture is on show | it is left | see start_exit() in more.c | never
+panel_start | 9c0881a1 | data() done; once at start | screen black, display fed, all screens and events registered, the start picture on show, keys, knobs, pedals and clock are looked at from now on | the frame buffers, all of the above | never

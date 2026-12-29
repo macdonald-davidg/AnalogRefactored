@@ -1,0 +1,13 @@
+# contracts of firmware/effects/fx/early_verb.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | f4410f37 | nothing | up to some more samples of the long memory are cleared; S.clean says how far it got | its own memory | never
+still | e15ab74c | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+pole | 322027e2 | m gain at the frequency whose cosine is c, 0 to 1 | the one pole low pass that has it | nothing | 0 (no filter) for m 1
+places | ba6cba51 | prog a program | a length of the original at our rate | nothing | never
+design | 53d0adb9 | p the live knobs | everything the block needs that depends on them; worked out only when one moved | the numbers it keeps | every knob is held within its range
+convert | f064d131 | nothing | x as a 12 bit converter with a range switch gives it | nothing | held within 2
+from | 9540adca | a ring of mask + 1 | M samples from k on, over its end too | the M numbers at o | never
+add | 5c6dfcb7 | as from() | g times those added | o | never
+allpass | ba4c6584 | n not shorter than a block | the block through an all-pass of that length | the ring l, x | never
+trip | 5968605c | what a loop loses in a round | low pass, bass shelf and gain on one line's block | x, the states | never
+ctl | 12d6c417 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the first digital reverbs from rest, at these knobs without a glide | all of its memory | never
+proc | 544ba592 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the first digital reverbs; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it stops, or with Trail lets its echoes ring on; another n than 64 does nothing

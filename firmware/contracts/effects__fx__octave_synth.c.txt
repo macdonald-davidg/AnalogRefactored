@@ -1,0 +1,3 @@
+# contracts of firmware/effects/fx/octave_synth.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ctl | 5a67d135 | the main loop, the sound faded out; knobs and beat are not used | the synthesizer at rest; the first block takes the knobs without a glide | all of its memory | never
+proc | ab644f0c | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the four voices, the travelling filter and the new envelope; levels that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew, the filter's memory is held within 30; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

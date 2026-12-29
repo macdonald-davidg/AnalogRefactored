@@ -1,0 +1,3 @@
+# contracts of firmware/circuits/gen/phase.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 21915096 | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | d41df376 | n samples in volts at 88.2 kHz | input, mixer and output; IN is the sum of dry and wet; and the oscillator and the four stages with their FETs, each solved exactly | x, S, X | a state that makes no sense begins at rest

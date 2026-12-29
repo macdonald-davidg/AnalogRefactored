@@ -1,0 +1,7 @@
+# contracts of firmware/circuits/gen/wall_fuzz.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | a355b88a | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch | every knob is held within its range, a part at 0 stays as built
+run0 | 8704a9b6 | n samples in volts at 88.2 kHz; c part 1 by design() | part 1 (input op-amp, filter, gain op-amp, Sustain): 6 capacitors, 2 curves (transistor junctions, diodes, limits) solved by Newton for each sample | x, c's states | the solver's steps are bounded for the block (net_left); what is no number is found by the frame
+run1 | 48ca0e19 | n samples in volts at 88.2 kHz; c part 2 by design() | part 2 (diode op-amp): 2 capacitors, 2 curves (transistor junctions, diodes, limits) solved by Newton for each sample | x, c's states | the solver's steps are bounded for the block (net_left); what is no number is found by the frame
+run2 | eb2ddfaf | n samples in volts at 88.2 kHz; c part 3 by design() | part 3 (tone control, Volume): 4 capacitors, all linear, no loop | x, c's states | never
+run | 9e9f944e | n samples in volts at 88.2 kHz | input op-amp, filter, gain op-amp, Sustain, diode op-amp | x, S, the block's allowance of solver steps | the frame (sdk/pedal.h) finds what is no number and begins anew
+run_low | cf9d7114 | n samples at the base rate, behind the oversampled part | tone control, Volume | x, S | never

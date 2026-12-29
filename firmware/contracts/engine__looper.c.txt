@@ -1,0 +1,28 @@
+# contracts of firmware/engine/looper.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+step_back | a27c0cab | live counts the passes that sound | the newest pass is silent, together with the short end that ran on behind it | live | nothing when none is left
+step_on | e980862d | all counts the passes that exist | the next silent pass sounds again, with its short end | live | nothing when all sound
+end_over | 3e6963be | an overdub ends | when it went on for less than a quarter of the loop behind a whole round, this rest belongs to the pass before | join | never
+two | 54103798 | e -126 to 127 | 2 to the power e | nothing | other values give no number that means anything
+put | b1312ddb | u a unit within the memory; 32 samples at x | they lie there as 16 bits with an exponent of their own, rounded, none wraps round | LOOP_MEM, ex[u] | values beyond 2 to the 74th are held at the end
+add | cf6879a6 | u a unit that was written; 32 samples at x | the unit times g is added to x | the 32 samples at x | never
+add_ramp | 038a6253 | as add() | the same with a gain that goes on by dg each sample | the 32 samples at x | never
+retag | 2313b161 | u within the memory, t a pass or 0 | the unit belongs to pass t, both counts are right | tag[u], count | never
+forget | 68ce3136 | nothing | the looper has no passes; the tags are cleared by the next calls of sweep() | count, alive, slot_of, lay_g, live, all, pass, clean | never
+sweep | a66cab0c | once a block | up to 8192 more tags are cleared: all of them after 31 blocks, before the shortest loop can close | tag, clean | never
+spu | 2ab16038 | a loop | how many units one copy of the loop takes | nothing | never
+full | debedd3f | nothing | the longest loop in units of 32 frames: half the memory in stereo choice, all of it in long mono | nothing | never
+new_pass | b8ec1c94 | an overdub begins or goes on behind a whole round | it has a number nothing carries and a copy of its own; what was undone is gone; when no copy is free the oldest pass gives way and is added to the loop as it is recorded over | alive, hist, slot_of, lay_g, join, live, all, pass | pass 0 when there is only one copy or no number: then the sound is added to the loop itself and cannot be undone
+fetch | 18ff6b45 | t a unit of the loop; x cleared | all that sounds there is added to x, passes that were switched fade over four units | x, lay_g | never
+store | 0b377ea1 | t a unit of the loop; x what was played, faded | it is part of the pass under way; what an old pass still had there was added to the loop first | LOOP_MEM, tags, loud | never
+reverse | 35b32e07 | 32 samples | in turned order | the 32 samples | never
+latch | 36542105 | the sound is silent | speed and direction as asked for | rev, half | never
+to | 2e4cac16 | s a state | that is the state | state | never
+seam | 13905f76 | t below SEAM, x the sound after the end of the recording | the last note rings on, faded over the start of the loop | the first 8 units | never
+finish | c3bdb23c | a recording of got units; len the length it shall have, 1 to got | the loop has that length, as many copies as fit, its end runs into its start, and it plays (or stands still if that was asked) | L, slots, at, tail, tags, state | never
+begin | ce8b76ca | the audio interrupt, state empty | recording runs, one or two lanes; with_pre: with the four units before the first note, so its start is there | all of the looper's state | never
+commands | c13f3c6f | once a block | what screens, switches and MIDI have asked for is done, as far as the state allows; a recording that shall end on the beat gets its end | state and what goes with it; the command byte is cleared | commands the state does not allow are dropped
+e_loop | a27bbc68 | from the audio interrupt twice a block: after 0 before the effects, 1 behind them; in, out 64 frames in pairs | out holds what the looper plays, faded where it starts, stops or turns; behind the effects the drums are added to in; the control bytes show state, place and length; 0 | LOOP_CTL, LOOP_MEM, all of the looper's state, in (drums only) | silence when it is not its turn
+loop_step | 0a51e1c7 | main loop | undo (back) or redo of one pass with the next block | steps | nothing when there is none
+loop_layers | be43c5e1 | room at redo | how many passes can be undone, and at redo how many redone | the number at redo | never; may be a block old
+loop_pending | a256b579 | nothing | 1 while a recording waits for the beat to end | nothing | never
+loop_init | 885bc18c | once at start, before the audio interrupt | the looper is empty | all of its state | never

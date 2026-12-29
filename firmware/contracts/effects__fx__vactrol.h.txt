@@ -1,0 +1,3 @@
+# contracts of firmware/effects/fx/vactrol.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+vac_step | 241fb2ba | l the light taken up, i the lamp's current, dt seconds | the light one step on | nothing | never
+vac_k | e7d1dfaa | l 0 or more | the cell's resistance in kOhm | nothing | never

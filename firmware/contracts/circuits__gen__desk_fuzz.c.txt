@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/desk_fuzz.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 4f98da1c | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch | every knob is held within its range, a part at 0 stays as built
+run0 | 711b3db3 | n samples in volts at 88.2 kHz; c part 1 by design() | part 1 (two transistors in a loop, transformer, Level): 9 capacitors, 4 curves (transistor junctions, diodes, limits) solved by Newton for each sample | x, c's states | the solver's steps are bounded for the block (net_left); what is no number is found by the frame
+run | 7d326035 | n samples in volts at 88.2 kHz | two transistors in a loop, transformer, Level | x, S, the block's allowance of solver steps | the frame (sdk/pedal.h) finds what is no number and begins anew

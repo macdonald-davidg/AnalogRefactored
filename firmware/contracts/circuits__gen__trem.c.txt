@@ -1,0 +1,6 @@
+# contracts of firmware/circuits/gen/trem.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ldr | 1e9b987c | i the lamp's current in mA | the photocell's resistance in kOhm | nothing | a current below its least counts as that
+led_i | baf4fa4e | v the oscillator | the lamp's current in mA | nothing | never below .005
+design | 2d513f0b | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | 3150f0a5 | n samples in volts at 88.2 kHz | buffer, first op-amp; and the oscillator, lamp and photocell | x, S, X | a state that makes no sense begins at rest
+run_low | 9daf3d79 | n samples at the base rate, behind the oversampled part | output | x, S | never

@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/octaver.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+bil | 53d959de | a1, a2 of a real filter | 1 / (1 + a1 s + a2 s2) for 44.1 kHz | the filter at k | never
+three | c53bf4a3 | three capacitors above 0 | the three poles of the trigger's filter as two sections | the filter at f | 30 steps of Newton, enough for real parts
+aim | c352fa43 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | f3ee0552 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the OC-2 octave divider from rest, at these knobs without a glide | all of its memory | never
+proc | 5443c2bf | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the OC-2 octave divider; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

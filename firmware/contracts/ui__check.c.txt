@@ -1,0 +1,14 @@
+# contracts of firmware/ui/check.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+lit | dd211ce7 | draw_check(); id a free cell | a field with its name, green once it has answered | the picture | never
+fact | a81e2832 | draw_check(); good -1, 0, 1 | a line: name and value, red, plain or green | the picture | a value too long is cut
+version | b249c06f | room for 24 letters at to | the boot loader's name and version | to | "unknown"
+draw_check | 1203888d | frame() | the hardware check; with ck.color one color over all of the display | the picture | never
+check_event | 0d34a7b1 | the check is on show | the key, knob or pedal is ticked off; PARA held: the display's colors, pressed: the next; BACK and SAVE held: home | ck, the screen | everything else is swallowed: nothing in the pedal is changed by trying it
+check_create | 8d11c99f | screen_go() | nothing is ticked off yet; the guitar goes through dry | ck, hl, the engine's mode, the keys' meaning | never
+check_run | b54dc0b5 | the check is on show, 25 times a second | the lamps' next color each 0.7 s; the measured lines; the picture | the lamps, hl | never
+check_exit | 58e0f645 | screen_go() | lamps off, effects on, MIDI in as before | the lamps, the engine's mode | never
+draw_boot | 63179618 | frame() | the question, "writing", or what came of it | the picture | never
+boot_event | 3ee352a2 | the question is on show | SAVE held: yes; BACK: home, while nothing has been written or the old one still stands | bt_state, the screen | BACK does nothing while the start is not whole
+boot_create | d856850d | screen_go(), from boot_offer() | the question with the name of the one that waits | bt_state, hl, the keys' meaning | never
+boot_run | 531d4344 | the question is on show | after a yes and three pictures: the writing, then a restart or what went wrong | see boot_go(); the volume goes to 0 | see draw_boot()
+check_register | 2890a521 | ui_register() | both screens are known | the list of screens | never

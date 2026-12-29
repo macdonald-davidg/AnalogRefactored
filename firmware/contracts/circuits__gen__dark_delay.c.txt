@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/dark_delay.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | bbd4fa7b | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+at | 0ed105b4 | nothing | a sample of the line in volts | nothing | the place is taken round the ring
+run | f07a39f7 | n samples in volts at 88.2 kHz | input and pre-emphasis, filter in front of the delay chip, filters behind it, feedback coupling, coupling to the mixer, mixer; and the delay chip as a line of 16 bit numbers at half the rate, with its feedback and compander | x, S, X, line | a state that makes no sense begins at rest

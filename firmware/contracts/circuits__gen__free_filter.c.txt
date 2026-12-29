@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/free_filter.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+ldr | 0ec33269 | i the lamp's current in mA | the photocell's resistance in kOhm | nothing | a current below its least counts as that
+design | 544e44ab | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | 57723253 | n samples in volts at 88.2 kHz | input, output; and the envelope, lamp and photocell, and the filter they move | x, S, X | a state that makes no sense begins at rest

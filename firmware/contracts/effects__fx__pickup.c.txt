@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/pickup.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+want | b77ee324 | q the live knobs | what the two pickups and the cable ask for | the numbers at p | held within the lists
+make | 5671b057 | want() | the filters for it | S.k | never
+ctl | 2849f83f | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the pickup changer from rest, at these knobs without a glide | all of its memory | never
+proc | 609a4b00 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the pickup changer; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

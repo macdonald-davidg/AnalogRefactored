@@ -1,0 +1,26 @@
+# contracts of firmware/effects/sdk/circuit.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+cmax | 9e7fa3ef | nothing | the larger; the number when one is none | nothing | never
+cexp2 | 067da045 | a below 126 | 2 to the power a, from -120 on | nothing | as fexp2()
+clog2 | c4dbd954 | x above 0 | log to the base 2 within 0.01 | nothing | no meaning for 0 or less
+clog2d | ace71473 | x above 0 | the same in double, to a float's accuracy | nothing | does not end for 0 or less
+climit | 33ad5e07 | u where the junction is, w where Newton wants it, a its exponent at u, k its slope | w, or less far when that would shoot up the exponential | nothing | never
+CF_begin | 60600ef9 | room at c | an empty netlist of nn nodes, gt twice the sampling rate per ms | c | never
+CF_st | 2d1896e4 | nodes a, b, 0 the ground | the conductance g between them is counted in | the matrix G | never
+CF_res | ccd20205 | CF_begin() | a resistor in kOhm | c | 0 or less: no such part
+CF_rail | 2db36927 | a not the ground | a resistor to a supply of v volts | c | 0 or less: no such part
+CF_in | f391d17d | a not the ground, r above 0 | the sound comes in at a, gain times, behind r | c | divides by zero for r 0
+CF_cap | cb01712b | k below the circuit's number of states, v in uF | capacitor number k | c | not checked: the numbers are constants of the module
+CF_ind | 5a904191 | k as above, v above 0 in kH | coil number k | c | divides by zero for v 0
+CF_port | 2f163ed7 | k below the circuit's number of ports | a place for a curved part | c | not checked: constants of the module
+CF_put | 50aad7a5 | k a port | its current goes into node a, v times | c | nothing for the ground
+CF_bjt | ecc0c7a1 | ports k, k + 1 free; bf, br above 0 | an NPN transistor with both junctions | c | as CF_port()
+CF_dio | 9aee25df | port k free, its kind CJ or CA | a diode, or a pair back to back | c | as CF_port()
+CF_jfet | 5e76b5cc | ports k, k + 1 free | an N channel field effect transistor in both regions | c | as CF_port()
+CF_opamp | 411cd737 | a node free, o to be driven | an ideal op-amp | c: one node more | without feedback in the circuit the result is 0
+CF_gauss | 95699c8f | c->lu, c->rh hold the equations | c->rh holds the solutions | c->lu, c->rh | a node nothing holds gets 0 instead of infinity
+CF_at | 30745a95 | after CF_gauss() | the voltage between a and b for right-hand side k | nothing | never
+CF_newton | 89ad6006 | the ports as CF_finish() left them; p the open voltages | the ports' voltages v and currents fo, a guess for the next sample; how many steps it took | c, v, fo | after maxit steps the best estimate
+CF_offset | 9a2c5e0d | the voltages at rest | the ports' exponents and currents there | c | never
+CF_rest | a61cbee1 | a whole netlist, K0 and e0 worked out | the working point without sound | c | after five times 60 steps the best estimate
+CF_finish | 427181b0 | a whole netlist | the circuit is ready to play; working point and matrices | c | see CF_rest()
+CF_step | 874fe342 | CF_finish(); the audio interrupt | the next output sample | c's states | a sample without a solution goes on from the best estimate; a sound that ran away is caught by the effect's proc()

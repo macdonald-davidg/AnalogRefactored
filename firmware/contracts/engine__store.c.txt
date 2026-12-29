@@ -1,0 +1,44 @@
+# contracts of firmware/engine/store.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+job | 5bf5a700 | flash_start(); seq a filled place of the table; data and n as v_flexspi() wants them | 0 when the command is done | the chip as the command says | the number v_flexspi() gives
+idle | 8b21d4d4 | a clearing or writing was started | the chip has finished | nothing | returns at the first error of the bus; waits without limit for a chip that says it is busy
+flash_erase | fab36666 | at: a 4 KB sector's start that is ours to clear; not checked here but for the boot loader's place. Main loop only | 0; the sector reads ff | those 4096 bytes; about 45 ms, 400 at most by the data sheet | -1 below 0x20000 unless boot_write() is at work; not 0 when the chip did not take the command; the content is then as before or unknown
+flash_write | f46495b2 | the stretch is ours and cleared; writing only turns 1 into 0. Not checked here but for the boot loader's place. Main loop only | 0; the n bytes are written, page by page | exactly those bytes | -1 below 0x20000 unless boot_write() is at work; not 0 at the first page that fails, those before are written; whether the content is right is for flash_is() to say
+flash_read | 3d6a005d | n bytes at to | 0; n bytes read from the chip itself, not from the cache | to | -1; to is then only partly filled
+flash_uid | a2847c95 | 8 bytes at to | 0; the flash chip's own number | to | not 0; per-unit value, never to be sent or shown
+flash_is | eb22d96b | n bytes at want | 1 when the flash holds exactly these bytes | its own buffer of 256 bytes | 0 when a byte differs or cannot be read
+put16 | 6ec875d8 | at even; the two bytes can become v by clearing bits only | the two bytes are v | two bytes of the flash | silent; what depends on it is looked at again at the next start
+block | a17ace98 | b 0 to 127 | the place of that block of the log | nothing | never
+give_up | 442b9b18 | b 1 to 127, no longer wanted | the block is clear and free | that sector, spare | as flash_erase(); a block that would not clear is found again at the next start
+log_open | 62b43b75 | flash_start(); once at start | the log is there (made anew when its head is not ours), where, turn and spare tell where each group lies; of two copies left by a power cut the newer counts and the older is cleared | those tables; flash 0x780000 to 0x7fffff only when it is new or something was left half done | blocks marked as worn are left alone; a block that cannot be understood is cleared
+log_read | b49346c8 | r 0 to 299, n bytes at to | how many bytes were read, at most 1356 | to | 0 when there is no such record or it cannot be read
+log_write | e9a57324 | log_open(); r 0 to 299, n above 0; main loop only | n; the record is in the flash, read back and compared, the two others of its group moved along unchanged. Until the very last step the old block counts, so a power cut leaves the old or the new, never neither | one free block written, the old one marked as given up; page_, the tables | 0 when r or n is wrong or no free block holds it; the old record then stays. A block that does not keep what is written is marked as worn and the next one taken
+log_erase | 81fa284c | r 0 to 299 | the record counts as empty; when its group is empty its block is free. Always 0 | the head of that block | nothing happens when there is no such record
+entry_at | d22711e1 | s 0 captures, 1 cabinets; index 0 to 2 | the place of entry n in that index sector | nothing | never
+entry | d76dbb91 | s 0 or 1; room at e | 1 and the entry at e when n is a valid one | the entry at e | 0 when n is out of range, empty, or cannot be read
+shelf_open | 5a57ec75 | flash_start(); s 0 or 1; once at start | the shelf's index in use is known, taken tells which places hold data | sh; the first index sector when the shelf is new; one mark when two were in use after a power cut | index -1 when none is in use: everything on it counts as empty and nothing can be stored
+shelf_data | 3aa6c039 | shelf_open(s) | the flash address of the data of entry n | nothing | 0 when there is none
+shelf_text | aa4c61f2 | shelf_open(s); len letters at to | 0; the entry's name or class, ended with a zero, at most 15 letters | to | -1 when there is no such entry, to as it was
+shelf_drop | f2579aab | shelf_open(s); main loop only | 0; the entry is gone, its place free | one byte of the index | -1 when there is none
+enter_ | b9f45063 | shelf_open(s), index in use; e a whole entry with a place whose data is there already | 0; entry n is e. When its place in the index was used before, the whole index goes to another sector, which counts only when it is complete | index sectors, page_, sh | -1 when the flash does not hold what was written: the old index still counts
+made | ea6be355 | texts that end with a zero | an entry with that number, place, name and class, cut to 15 letters, all else zero | nothing | never
+shelf_put | 98eb026b | shelf_open(s); bytes at data; main loop only | 0; the data is in a free place, read back, and entry n leads to it; the old place is free afterwards. The cache no longer holds what was there | one place of the shelf, its index, sh | -1 when n is wrong, no place is free or the flash does not hold it: entry n stays what it was
+shelf_rename | 1dea0c67 | shelf_open(s) | 0; entry n has the new name and class, its data stays | the index | -1 when there is no such entry or the index cannot be written
+cap_name | 0fda0955 | len letters at to | 0; the name of capture n, empty when its place is | to | -1 for an n outside 0 to 9
+cap_data | 0dff341d | stores_open() | the address of capture n's 8192 bytes, to be read where they lie | nothing | the address of silence when the place is empty
+cap_empty | 16e7caed | stores_open() | 1 when place n holds no capture | nothing | 1 for a wrong n too
+cap_drop | dbb42b8b | stores_open(); main loop only | 0; the place is empty | the index of the captures | -1 when it was empty already
+cap_put | 7263610e | up to 8192 bytes at data; main loop only | 0; the capture is stored under that name | one place in flash 0x4c8000 to 0x4dffff, the index | -1, see shelf_put()
+cap_rename | 2471acd9 | stores_open(); main loop only | 0; the new name | the index | -1 when the place is empty
+cabs | 7b457651 | the cabinets of the image at flash 0x700000 | how many the list has, the user's 20 places among them | nothing | 0 when the head is not ours: then there are no cabinets
+cab | efcf7ec3 | nothing | the list's entry n | nothing | 0 when there is none
+cab_id | e7e0425a | nothing | the id of cabinet n, as patches keep it | nothing | 0 for a wrong n
+cab_of | fe5ed33d | nothing | the place of the cabinet with that id | nothing | -1 when none has it
+cab_knob | 4cde5ad4 | nothing | the start value of knob k of cabinet n | nothing | 0 for a wrong n or k
+cab_name | 6d3e35fe | len letters at to | 0; the name, the user's own for a filled place | to | -1 and "Invalid" for a wrong n
+cab_class | 0f79b8f7 | len letters at to | 0; the group it is listed under | to | -1 and "Invalid" for a wrong n
+cab_data | 306be439 | stores_open() | the address of the 1024 samples of cabinet n | nothing | the address of silence for an empty or wrong place
+cab_empty | e83e231c | stores_open() | 1 when n holds no cabinet | nothing | 1 for a wrong n
+cab_drop | 7458a0f0 | stores_open(); main loop only | 0; the user's place is empty | the index of the cabinets | -1 for one of the image (below 70), which are never written, or an empty place
+cab_put | 0577fbee | up to 4096 bytes at data; main loop only | 0; stored in the user's place n | one place in flash 0x753000 to 0x77ffff, the index | -1 for one of the image, or see shelf_put()
+cab_rename | b7afa235 | stores_open(); main loop only | 0; the new name | the index | -1 for one of the image or an empty place
+stores_open | d953b523 | flash_start(); once at start | log and both shelves can be used | what log_open() and shelf_open() touch | never by itself

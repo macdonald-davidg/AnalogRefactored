@@ -1,0 +1,3 @@
+# contracts of firmware/circuits/gen/sparkle.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | 1fe62b89 | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch, Y, X | every knob is held within its range, a part at 0 stays as built
+run | a56a98bd | n samples in volts at 88.2 kHz | high-pass, diode, their sum, low-pass for the leveler; and the voltage controlled amplifier of the highs, whose control falls when they get loud | x, S, X | a state that makes no sense begins at rest

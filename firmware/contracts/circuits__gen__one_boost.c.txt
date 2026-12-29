@@ -1,0 +1,4 @@
+# contracts of firmware/circuits/gen/one_boost.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+design | c125eef6 | p the live knobs, full 1: all states from rest | charges are kept when a knob moves, another version begins at rest | S, the solver's scratch | every knob is held within its range, a part at 0 stays as built
+run0 | 2b6f76b7 | n samples in volts at 176.4 kHz; c part 1 by design() | part 1 (the transistor): 4 capacitors, 2 curves (transistor junctions, diodes, limits) solved by Newton for each sample | x, c's states | the solver's steps are bounded for the block (net_left); what is no number is found by the frame
+run | 7d326035 | n samples in volts at 176.4 kHz | the transistor | x, S, the block's allowance of solver steps | the frame (sdk/pedal.h) finds what is no number and begins anew

@@ -1,0 +1,142 @@
+# contracts of firmware/ui/ui.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+cpy | 51281e6a | room at d for s and its zero | the text at d; where its zero stands, to write on | d | never; the room is not checked
+num | 5a3f468f | 12 bytes at d | v in digits; where the zero stands | d | the smallest int of all comes out wrong
+len | 97790c81 | s ends with a zero | its length in bytes | nothing | never
+hash | 43881f26 | h what came before | a number that changes with the text | nothing | two texts may give the same: a part of the picture would then stay as it was
+hnum | c67da7de | h what came before | a number that changes with v | nothing | as hash()
+plain | eb5ebc0c | s ends with a zero | the name without its "Open " | nothing | never
+label | aa4ed486 | 5 bytes at d; p 0 to 255 | "01-A" to "64-D"; where the zero stands | d | never
+clamp | b68ff456 | nothing | v, not below a and not above b | nothing | never
+iabs | 322bc722 | nothing | v without its sign | nothing | never
+wrap | 6a4cb537 | n above 0 | v within 0 to n - 1, going round | nothing | divides by zero for n 0
+cell | d8d6677f | id 0 to 63; from within frame() | while looking: notes whether something changed, 0; while drawing: 1 when this part has to be drawn into this buffer | H, dirty | never
+page | e9b973cb | what: which layout is on show | the whole buffer is cleared once when the layout or the colors change | H, the frame buffer | never
+frame | 350a1b4e | draw asks cell() before each part and draws only then | when anything changed the buffer that is not on show is brought up to date and shown | the back buffer, back, shown | nothing is drawn when nothing changed
+toast | e6258cd5 | texts below 24 bytes with the zero | the message stands at the top for 1.8 seconds | tt, tv, tend, ton | never; the length is not checked
+about | 2229b509 | nothing | what we know of effect v of the block: cost, full name, lists | nothing | 0 when it is not in the table
+fx_title | ca36be4f | 48 bytes at to | its full name, without "Open " | to | never
+cost_now | 4335a795 | nothing | percent of the processor the effect in block s takes; 35 for an A2 capture | nothing | 0 for an effect we do not know
+capture_name | 8cc483fc | 40 bytes at to; i from 1 | the capture's name with its number, read again once a second at the most | to, its own memory | "Empty place", "Not converted" or "Missing"
+is_nam | 55ce9f93 | nothing | 1 when the block holds the amplifier Open NAM | nothing | never
+value | c024e0e1 | 24 bytes at to | knob k's value in words, a capture's or cabinet's name, or a number with its unit | to | never
+in_words | ed61a3a8 | nothing | 1 when the knob shows words, not a ring | nothing | 0 without that knob
+now_title | 9da56024 | 40 bytes at to | what the block holds, by the name that tells most: an amplifier's voice or capture, else the effect; the answer is the smaller word beside it | to | never; an empty word for an effect we do not know
+cpu_step | 1fc54362 | once a frame | the load on show follows slowly, a jump up at once | cpu_avg | figures that make no sense are left out
+cpu | 4108bef9 | nothing | the load in percent, steady between two numbers | its own memory | never
+item_knob | 9cbecd0a | room at t | name, value and ring of knob k; own: the scene it belongs to, plus 1 | t | kind 0: nothing to show
+item_hash | faf2f713 | nothing | a number that changes with everything the item shows | nothing | as hash()
+closes | c7e36520 | nothing | 1 when that switch at the jack opened this screen | nothing | never
+on_event | e020fa2e | from ui_poll() | the event reaches the screen on show; 0 when it is done with; the letting go of the press that opened the screen does nothing | what the screen does | 1: the layer below gets it
+bind | 9d0eb4ae | room in binds (128) | that event is ours | binds, nbinds | not checked: bind_all() uses 121
+bind_all | 2834a7da | once at start | the list of events every screen takes | binds, nbinds | never
+enter | eb96e0ee | from a screen's make | h hears events, the picture is drawn anew, hz rounds a second | screen_event, pressed, H | never
+leave | e2687976 | from a screen's leave | 0; nothing is left to clear up | nothing | never
+amp_event | d72f88b9 | e a knob of the amplifier, idx 1 to 6 | that amplifier knob stands where the knob does, shown at the top; 1, with block and knob | the knob, slot, k | 0 when the amplifier has no such knob
+turn_quick | e076153c | n 0 to 2 | what the quick knob is for has moved, further when turned fast | see vol_set(), tempo_set(), knob_turn() | nothing when it is not used
+item_quick | d5017986 | room at t | what it shows; 8 more in kind when its block is off | t | "Not used"
+fit | bea2d8d2 | n fonts, largest first | the largest in which s fits into w | nothing | the last one when none does
+chip | d5efe879 | w at least 8 | a colored tab with its word in the middle | the frame buffer | never
+toast_draw | d390c8ac | the box on the screen | the message, as large as fits | the frame buffer | never
+arrow | 4739621d | on the screen | an arrow 13 x 12, its tip at x | the frame buffer | never
+aside | 1ef1940c | on the screen | a small mark: there is more on this side | the frame buffer | never
+to_knob | 122e7637 | i 0 to 2 | the mark at the lower edge that points to knob i | the frame buffer | never
+per_cent | 4f3d97c5 | 8 bytes at d | "35 %"; where the zero stands | d | never
+cpu_ink | 6340772d | nothing | red from 95, orange from 85, else the second color | nothing | never
+bank_read | 5bc53ae1 | b 0 to 63 | bank_names holds its four patches | bank_names, bank_of; reads the flash only for another bank | never
+foot | 653bea23 | n 0 to 7, 40 bytes at to | what the footswitch does, in a word or two; 1 lit, 0 not, 2 neither; its color in hue | to, hue | an empty text without a function
+feet | cff587da | the box on the screen | the eight footswitches as tabs, lit as their lamps | the frame buffer | never
+to_db | 620cc7d5 | v 0 or more | its decibels, exact to 0.05 | nothing | -100 for silence
+meter_step | 923cc896 | once a frame | bar, line and peak of both meters go on: up at once, down 24 dB a second after three; the highest since the patch came up; OVER for three seconds | vu, m_was; takes the levels from the audio's side | never
+zone | 93f94d1b | nothing | the bar's color at that height, lit or not | nothing | never
+tenths | 2de99d0d | nothing | tenths of a decibel, 9.9 at the most | nothing | -999 for silence
+db_text | a3ad18d6 | 8 bytes at a | the number with its sign | the text at a | a dash for silence
+meter_draw | 1cc207a3 | four cells from id on; out 0 or 1 | the input's meter at the left edge or, its mirror image, the output's at the right one: highest, scale, bar with peak line, number | the frame buffer | never
+drum_tempo_now | c27d1d41 | nothing | the drums' tempo | nothing | never
+cpu_max_step | 8c956146 | once a frame | the most a block took since this patch came up (its first half second left out), and since power-on | cpu_max, cpu_all | never
+before | 52f24381 | nothing | writes s so that it ends at x; where it begins | the frame buffer | never
+outside | c646e0ff | 80 bytes at to | what the EXP 2 jack is set for; brief: fewer words | to | never
+path_late | 8ef25bb5 | nothing | delay from guitar to outputs in tenths of a ms: converters, blocks and what the effects that are on hold back | nothing | effects we do not know count as 0
+head_right | 606ce757 | three cells from id, and id + 32 | tempos, load, jack and delay at the upper right | the frame buffer | never
+loop_word | 1b5ae0d6 | nothing | Off, Series or Parallel | nothing | never
+loop_show | 50e5e57d | 14 rows free from y on | arrows where the FX loop leaves and comes back | the frame buffer | never
+loop_turn | d0fd6c58 | which 0 send, 1 return | that end one place on; the other is pushed along | see loop_pos_set() | held at the ends of the chain
+loop_mode_turn | 3be7fec0 | d 1 or -1 | off, parallel, series in turn | see loop_mode_set() | held at the ends
+patch_title | bf9cbaad | 48 bytes at n | the patch's name without spaces at its end | the text at n | never
+scene_hash | 1ae3fcc7 | nothing | h, changed by the scene when there are several | nothing | as hash()
+scene_chip | 66b9b1e3 | nothing | the scene's tab, ending at e; where it begins | the frame buffer | e and nothing drawn with one scene
+draw_home | 7e45baae | from frame() | the overview, or the stage view when that is chosen | the frame buffer | never
+empty_switch | e6a2570b | once a frame | a press on a CTRL without an effect is explained at the top | its own memory, the message | never
+tick | 15e71355 | once a frame | load, message and small hints go on | what those touch | never
+home_event | dab5f9df | from on_event() | turns: patch and quick knobs; hold a block's key: on or off; PARA: edit, held: move; BACK: the other view | see those | 1 for what it does not want
+home_create | c022f35a | from screen_go() | home is on show | the shared parts of ui.c | never
+home_run | f5382301 | 25 times a second | drawn | see frame() | never
+slot_here | 3d0f7b70 | nothing | the block being edited, -1 for the patch's own page | nothing | never
+pages | 439947f9 | nothing | how many pages of three it has | nothing | at least 1
+words | 8793b53f | texts below 24 bytes | t shows a word | the item t | never; lengths not checked
+dial | 773f0d18 | hi above lo | t shows a ring and a number; from the middle when lo is below 0 | the item t | never
+block_name | 766aed8d | 16 bytes at to | the name of a block, the volume or the tempo | to | "None" for less than 0
+param_name | 52ebe393 | 24 bytes at to | the knob's name | to | a dash without that knob
+short_num | ec077195 | 12 bytes at to | v with one digit behind the point where it is not 0 | to | never
+loop_place | c0ec9681 | 16 bytes at to | "Before DLY" or "At the end" | to | never
+ctrl_of | ab277b2b | nothing | which CTRL a footswitch function is | nothing | -1 for others
+foot_of | a39ba134 | nothing | on which footswitch CTRL c lies: twice its number, plus 1 when held | nothing | -1 when on none
+item | 9859a802 | i 0 to 2, room at t | what stands above that knob on the page that is open | t | kind 0: nothing
+step_block | d6e3c232 | nothing | the next block in the list, None and, with extra, volume and tempo too | nothing | goes round at the ends
+turn | fd188e46 | i 0 to 2 | what the page shows there has moved by v clicks | see the setting's function | nothing where there is nothing
+groups | 4077d574 | nothing | how many groups the block's list has | nothing | 0: one list
+small | 199e318e | nothing | a letter A to Z as a small one, all else as it is | nothing | never
+sooner | 1fcf2df1 | two texts that end | 1 if a stands before b, capitals and small letters alike | nothing | never
+list_sort | 9c0018c6 | lidx holds ln effects of block s in their order in the image | lidx by name; None first, the user's own cabinets last in the order of their places | lidx, its own keys | names alike in 19 letters keep the image's order
+list_fill | acbd756e | the block has effects | lidx holds those of the group by name, lsel the one in use | lidx, ln, lsel, ltop | at most 255; an empty group leaves ln 0
+list_open | 8840b525 | nothing | the list is on show with all effects | listing and what list_fill() touches | never
+draw_list | 60446104 | from frame() | five effects, their cost, and what the processor would have to do with the one chosen | the frame buffer, ltop | never
+item_draw | 3724b813 | i 0 to 2 | one of the three values, a ring or a card, above its knob | the frame buffer | never
+tabs_draw | 2715f505 | n up to 10 names | the pages, the open one lit | the frame buffer | never
+t_val | 711d927c | i 0 to 2 | the text of that value; good until the next call | its own memory | never
+draw_edit | 620f6579 | from frame() | the block's page, the patch's page, or the list | the frame buffer | never
+go | 79511692 | d 1 or -1 | a page on, and from the last into the next block | pg, pos, here | never
+find | c73b49bf | nothing | the block's place in the chain plus 1 | nothing | 1 when it is not there
+follow | 2c76cd8a | before each event and frame | the same block stays open when another patch has it elsewhere | pos, pg | never
+edit_event | c11b49b8 | from on_event() | pages, values, on and off, the list, moving, leaving | see those | 1 for what it does not want
+edit_create | 3b049193 | arg 0, or {1, x, place} | that place is open, or the last one | pos, pg, here, listing | a place that is not there gives the first block
+edit_run | 38ad087d | 30 times a second | drawn | see frame() | never
+card | 4334b68e | i 0 to 2 | a low card above knob i | the frame buffer | never
+draw_move | d03d3593 | from frame() | the chain, the block chosen or lifted, the FX loop | the frame buffer | never
+to_edit | 362913d1 | place 0 to 11 | that place is open for editing | the screen | never
+move_event | a98c4efe | from on_event() | choosing, lifting, moving, putting down or back; the FX loop's ends and kind | the chain, cur, carry, origin | 1 for what it does not want
+move_create | 27a8e94b | arg as edit_create() | the screen is on show; the sound is off when that is chosen | cur, carry, engine_was, the engine | never
+move_exit | ff1426d5 | move_create() | the sound is as it was | the engine | never
+move_run | fdb8948a | 25 times a second | drawn | see frame() | never
+where | 8321880d | nothing | the letter's place in the list to choose from | nothing | 0 (the space) for others
+draw_save | f48522ff | from frame() | the place to save to, then the name | the frame buffer, pick; reads the flash when the place changes | never
+name_start | 270566ac | nothing | the name can be changed, letters we do not offer are dashes | name, at, picking, naming | never
+store | e2deae33 | a name was begun | the patch is saved in target under it, "Untitled" when it is empty; home is on show | the flash, the screen | see patch_save()
+save_event | 5827b88f | from on_event() | place, name, saving, leaving; nothing else may change the patch meanwhile | target, name and what goes with it | 1 for the volume knob and MIDI
+save_create | b01bad04 | from screen_go() | the place is the patch's own | target, naming | never
+save_run | a08106cb | 25 times a second | drawn | see frame() | never
+draw_bank | 8993de61 | from frame() | the bank and its four patches | the frame buffer | never
+bank_step | cacb0e33 | nothing | that many banks on, going round | bank | never
+bank_leave | e6f5d6b5 | nothing | the screen before is on show, home when that was saving; 0 | the screen | never
+bank_event | ebbc8328 | from on_event() | banks up and down, A to D load, leaving | bank, the patch | 1 for keys below the footswitches
+bank_create | e07ef785 | ctx[0xd]: 0 one up, 1 one down, 2 stay | the bank on show, lamps set | bank, the lamps, ctx | never
+bank_run | 056e22ce | 25 times a second | drawn | see frame() | never
+note_name | d0489ea3 | 4 bytes at to; m 0 or more | the note's name | to | never
+strobe_step | 96a85ba1 | once a frame | the bands have moved: right when sharp, left when flat, still in tune | slide, slide_at | nothing without a pitch
+strobe_draw | 5d8704f0 | rows y to y + 54 free | three rows of bands in c | the frame buffer | never
+draw_tuner | 3c990d82 | from frame() | strings, note, how far off, needle or strobe, the three settings | the frame buffer | never
+t_leds | ed7aae7f | nothing | the lamp of the footswitch that changes the mode shows it | a lamp | sent only when it changes
+t_mode | 7f3568f0 | nothing | muted, effects off or playing; kept | the settings, the engine | held within 0 to 2
+t_ref | 655931cf | nothing | the pitch of A moved by d Hz, 425 to 455 | the settings | held at the ends
+tuner_event | 6653f3ec | from on_event() | mode, tuning, pitch, picture, leaving | the settings | 1 for what it does not want
+tuner_create | 3a978304 | from screen_go() | the tuner listens, the sound as its mode says | the tuner, the engine, lamps, ctx | never
+tuner_exit | 10bdc5fd | tuner_create() | the sound is as it was, the tuner off | the engine, the tuner | never
+tuner_run | 7c1276fb | 30 times a second | what it hears is on show; up to six readings may be missing without a gap in the picture | tn, cents, the frame buffer | never
+over_cost | 57160a19 | slot 0 to 10 | the larger of the effect's usual cost and the dearest block seen, per cent | nothing | never
+draw_over | 4d3064e0 | from frame(); high[] | what was switched off for want of time, if anything; the three effects that are on with the dearest single block, and its share of the time | the frame buffer | never
+over_event | 0a99259e | from on_event() | any key opens the editing | the screen | 1 for pedals and knobs
+over_create | f15a75e7 | from screen_go() | the warning is on show, the footswitch lamps off, the peaks forgotten | lamps, ctx, high[], the peaks of peak_take() | never
+over_run | 77cb5d6e | 10 times a second | the peaks so far, drawn when one has grown | high[], see frame() | never
+over_exit | 1951ce86 | the screen is left | the panel has our screen's place back; what was switched off is not told again | cut_, see leave() | never
+any_exit | addea195 | nothing | 0 | nothing | never
+ui_register | 8282e1a9 | once at start | every screen has its place | the table of panel.c, what is remembered | never
+sim_cost | ee58300c | the PC's version only | the cost in the table | nothing | 0 for an effect we do not know

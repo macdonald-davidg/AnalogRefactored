@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/acpre.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 120d597b | p the live knobs, q room for the levels | the levels and shares the preamplifier glides to | q | knobs beyond their range are cut to it
+wood | 79d94ddc | s 0 to 2 | the seven resonances of that guitar | S.r, S.share | never
+design | b34ce631 | p the live knobs | the filters behind Bass, Treble, Notch and Low Cut a share of the way nearer to their knobs; all: at them | S.k, S.at | knobs beyond their range are cut to it
+wipe | 6af59f62 | nothing | the preamplifier silent, its levels kept | its lines and filters | never
+ctl | e2d3ac58 | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the preamplifier from rest, at these knobs without a glide | all of its memory | never
+proc | 00c92be3 | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the preamplifier; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and rests

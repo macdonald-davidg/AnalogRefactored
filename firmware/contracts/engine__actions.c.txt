@@ -1,0 +1,16 @@
+# contracts of firmware/engine/actions.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+show | 1a3d45e3 | main loop | screen id is on show | the screen | nothing when it is there already
+switched | 67a5c8e7 | v from a control change | screen id opens from 64 on, closes below | the screen | nothing when it is so already
+bank | c1951373 | ctx: the memory all screens share; how 0 up, 1 down, 2 look | the patch four further, or the bank screen | patch or screen, ctx[0xd] | never
+act | 74e2982a | f a footswitch function's number | it is done: CTRL, screens, drums, tap, banks, patches, scenes, page, loop | what the function touches | an unknown number does nothing
+pair | 60bcef6e | places a and b, -1 for none | 1 when one of them has a function | nothing | never
+feet | 44b90034 | k the switch, how PRESS, CLICK, HOLD or REPEAT | its function is done: at the press when nothing else could be meant, else when the foot leaves; hold does the second one, patches and banks repeat | see act() | switches without a function, or a jack that is no switch, do nothing
+control | 4a3f0b0b | c, v 0 to 127 (tempo more) from MIDI | what the manual says for that control change | see the functions it calls | numbers without a meaning do nothing
+act_event | bbf406d5 | ctx as above, e an event no screen wanted | knobs, pedals, keys, footswitches and control changes do what they do everywhere; BACK and SAVE held together open the hardware check; 0 | see the functions it calls | events of other kinds do nothing
+over_cut | aa7b88be | nothing | the blocks that were switched off because the effects took all the time, one bit each | nothing | never
+over_seen | 8ff99d67 | the warning was left | nothing is told any more | cut_ | never
+act_run | e21b0ad3 | called several times a second on every screen | lamps show blocks, footswitches and page, each sent only when it changes; what relief() in frame.c has taken out of the sound is switched off properly and the warning opens; it opens too, with nothing switched off, when effects need over 90 percent for a second in all; 0 | the lamps, the screen, the meter of the load, G.p.on, cut_ | never
+midi_out | 154820bd | n 1 to 3 bytes of one message; port 0 socket, 1 USB | sent | the outgoing buffers; interrupts off for a moment | dropped when the buffer is full or USB not up
+midi_rest | 48adba26 | a message midi.c does not use itself; kind 3 control, 4 program change; ch 0 to 15 | passed on to both outputs; and when source and channel fit: patches, banks (0) and the high part of the tempo (73) are taken, all others go to the screens as events | the outputs, the patch, its memory of bank and high part | what does not fit is only passed on
+midi_send | 6a4f14b1 | ch 1 to 16, c 0 to 127 a control change, from 128 a program change | sent to each output whose channel fits | the outputs | nothing for ch 0 or less
+act_register | 4ed9111a | once at start, before the first screen | act_event() hears every key, switch, knob, pedal and control change no screen wants; act_run() runs with every screen | the tables of ui.c | never; the table has room for 190, 170 are used

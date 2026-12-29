@@ -1,0 +1,8 @@
+# contracts of firmware/effects/fx/chord.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+targets | dcb9052b | p the live knobs, s room for two | how many half tones each voice is to be off | s | knobs beyond their range are cut to it
+aim | 64173aa9 | p the live knobs, q room for the levels | the levels and shares the transposer glides to | q | knobs beyond their range are cut to it
+wipe | 6be1bdde | nothing | the transposer silent, its levels kept | its lines and filters | never
+ctl | 2330cbf9 | the main loop, the sound faded out; params the block's knobs, word: the length of a beat in ms | the transposer from rest, at these knobs without a glide | all of its memory | never
+match | 4d100702 | from, lo and hi samples back in the line, lo below hi | the place between lo and hi whose wave looks most like the one at from, between samples; like: how much, 0 to 1 | like, its own scratch | silence gives lo; the search is cut to SPAN
+read | 4d2c113d | v a reader with a place in the line; hit: a new pick; wait: the other voice has searched in this block; y room for a block | the block read at the pitch to; a jump planned and cross-faded where one is due; 1 when it searched | v, y | a place outside the line is cut to it
+proc | 6fc59982 | the audio interrupt; buf 64 frames in pairs, params the live knobs; ctl() before | the block played through the transposer; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and rests

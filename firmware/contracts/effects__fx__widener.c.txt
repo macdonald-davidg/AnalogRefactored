@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/widener.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | a3ce5301 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+aim | 78e80a30 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 41ba7c48 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+tri | cb2c224a | nothing | a triangle, -1 to 1 | nothing | never
+chain | ad96036f | m filters at k with their memories at z | the block of 64 went through them one after the other, in place | x, the memories at z | never
+proc | 03f76a64 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

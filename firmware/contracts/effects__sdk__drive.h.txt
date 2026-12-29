@@ -1,0 +1,9 @@
+# contracts of firmware/effects/sdk/drive.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+clampf | 83cde8d5 | lo not above hi | x held between them | nothing | lo for no number: this is where a broken input ends
+fsqrt | ddc04b53 | x 0 or more | its square root | nothing | no number for less than 0
+fexp2 | d4cdd905 | x within -126 to 126; NOT checked | 2 to the power x, wrong by less than 8e-5 of it | nothing | nonsense outside: callers hold x
+ftanh | 5b6c5403 | nothing | tanh, wrong by less than 1.3e-4, exactly 1 beyond 5 | nothing | never
+taper_log | 4bb2a9b3 | nothing | 0 to 1 for k 0 to 100, a tenth at half: a volume pot's way | nothing | k is held within 0 to 100
+hb_paths | 36c4fc2e | st holds 2 nc + 2 numbers | one step of the two chains of a half-band filter | st, the numbers at o0, o1 | never
+up2 | 88aab643 | x has room for 2 n; st as hb_paths() | the n samples at twice the rate, in place | x, st | never
+down2 | a3f094ed | x holds 2 n samples | every second one, those above half the rate taken out first, in place | x, st | never

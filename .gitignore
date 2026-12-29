@@ -1,0 +1,14 @@
+out/
+.venv/
+__pycache__/
+*.pyc
+# written by the build
+firmware/ui/gen/tables.h
+editor/catalog.js
+node_modules/
+# recordings and finished files stay out of the repository, but for the drum sounds
+*.bin
+*.wav
+*.nam
+!sound/drums/kit.bin
+!sound/cabinets/*.wav

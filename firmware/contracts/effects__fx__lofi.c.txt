@@ -1,0 +1,5 @@
+# contracts of firmware/effects/fx/lofi.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 7d90f3f8 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+start | e5ef259a | p the live knobs | the lo-fi machine from rest, at these knobs without a glide | all of its memory | never
+ctl | e1d00aad | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the lo-fi machine from rest, at these knobs without a glide | all of its memory | never
+proc | b7598534 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the lo-fi machine; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

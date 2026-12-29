@@ -1,0 +1,8 @@
+# contracts of firmware/engine/chip.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+put | 0faab279 | a register of the FlexSPI controller | clear bits are 0, set bits are 1 | that register | never
+fx_quiet | f95e0280 | flash_start() | no command is under way on the bus | nothing | stands still if the controller never comes to rest
+fx_fault | ee0aa46d | s: what INTR said | 0 when s holds no error; else the error is taken down, both queues are empty and the result says which: 7001 took too long, 7002 not valid, 7003 no turn | INTR, both queues | never
+fx_take | 8b74ab1e | a reading command was started for n bytes; n bytes at to | 0 and exactly n bytes at to | to, the receiving queue | the number of fx_fault(); to then holds only what came before. Waits without limit for a chip that is silent and reports nothing
+fx_give | 2b9780f7 | a writing command was started for n bytes; n bytes at from | 0 when all n bytes are handed over | the sending queue | the number of fx_fault()
+v_flexspi | ab01be1d | flash_start(); what: port, kind (0 no data, 2 reads, 3 writes), place of the command, address, data, bytes up to 256 for a write. Not from an interrupt, and not while code runs from the flash | 0 when the command is done and the bus at rest. A write only starts the chip's work: store.c asks for its status afterwards | the flash chip as the command says, FlexSPI | a number from 7001 to 7003
+flash_start | b0d22c01 | runs from memory other than the flash; dev: room for the description | the controller is set for the W25Q64 with our table of commands; dev describes it; 0. In a diagnostics image the table holds only reading commands | FlexSPI, dev | stands still if the controller never leaves its reset

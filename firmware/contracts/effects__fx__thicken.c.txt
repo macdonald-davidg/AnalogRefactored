@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/thicken.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+gains | 3cc67e5b | p: the 15 knobs | g: what each copy adds to the left and right side, dry: the untouched sound's part; together they keep the loudness of the guitar alone for copies that do not resemble it | g, dry | nothing: levels and places are held to their ranges
+wipe | 41dd6ab9 | nothing | line, state and all-passes empty, clean mark set | line, ST, S.clean | nothing
+ctl | 349ed7ff | params and word are not read | everything silent, the four slow waves at their different starts | line, ST, S | nothing
+smooth | 1a9242fd | x: 64 samples; a, b: two rings of 64 samples; len: two lengths below 64; k: 0 to 0.65; w: place in the rings | x through two all-passes, late by both lengths when k is 0 | x, a, b | nothing: |k| below 1 keeps it stable
+proc | 483a160d | buf: 64 stereo samples; params: 15 knobs, any values; enable: on or off; beat for ctl() | dry sound and up to four copies, 2 to 50 ms late; off: buf untouched and everything wiped once | buf, line, ST, S | n other than 64: nothing is done; a state with NaN or beyond 1e4: starts anew

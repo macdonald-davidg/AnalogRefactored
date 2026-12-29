@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/guitsyn.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 7171262e | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | 017d4282 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the guitar synthesizer from rest, at these knobs without a glide | all of its memory | never
+blep | 265bf22d | t, dt 0 to 1 | what rounds the corner of a wave there | nothing | never
+osc | 76bfd388 | w 0 to 3 | saw, square, pulse or sine at that angle, corners rounded | nothing | never
+proc | ee48055e | the audio interrupt; buf 64 frames in pairs, params the live knobs, key the clean guitar; ctl() before | the block played through the synthesizer; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 6 starts it anew; switched off it changes nothing and rests

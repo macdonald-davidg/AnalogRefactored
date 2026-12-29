@@ -1,0 +1,24 @@
+# contracts of firmware/engine/midi.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+call_old | 84d98512 | a whole message on the normal channel | midi_rest() has it | see there | never
+out | db3ead0d | port 0 socket, 1 USB; n bytes at m | sent | see midi_out() | see midi_out()
+source_ok | 0cb18bb6 | port 0 or 1 | 1 when that input counts | nothing | never
+clock_from | d842bcfc | nothing | the chosen source of the clock | nothing | never
+tempo_now | 870f0faf | nothing | the patch's tempo | nothing | never
+tempo_put | 42dfedac | bpm from a clock | set as coming from outside | see tempo_set() | see tempo_set()
+drums_go | 0c2fde88 | nothing | drums on or off | see drum_on_set() | never
+clock_block | 20c590af | the audio interrupt, once a block | cycles() knows the block's number and start | blk, blk_at | never
+cycles | 0eb4f9f6 | v_timer(), the audio interrupt runs | time in cycles of 600 MHz, whole over blocks | nothing | goes round after 7.1 seconds: differences only
+clock_block#2 | af2552d1 | the PC's version for the checks, not in the pedal | nothing | nothing | never
+midi_knob_channel | 5dba0000 | nothing | the channel on which every knob has a controller, 0 off | nothing | 0 for a number we do not know
+midi_knob_channel_set | 182d7488 | c 0 to 16 | set and kept | a byte of the settings | never; not checked here
+midi_transport | cee48352 | nothing | bit 0 start and stop are obeyed, bit 1 are sent | nothing | never
+midi_transport_set | a0329d64 | b 0 to 3 | set and kept | a byte of the settings | never
+line | 9de6f87c | p an input with at least 6 ticks | cycles from tick to tick, by the straight line through the last 48, late ones left out; at late how late the last came | the number at late | with too few points the last good line, 0 at first: tick() checks what it makes of it
+tick | 5bb924d7 | a clock tick on input p has just come | its time is kept; from the 13th on the tempo follows, 40 to 250, calmly | ck, e_clock_bpm, e_tick*, the tempo | ticks of a source that was not chosen only count for themselves; a tempo outside 30 to 260 is left out
+clock_fine | f84732b4 | bpm as shown | the clock's own tempo with its fraction while it runs and agrees, else bpm | e_clock_bpm, 0 after 0.2 s without a tick | never
+clock_phase | 29a081d9 | the audio interrupt, once a block | the drums a little nearer to the clock's beat; far off: they jump to the next beat that fits | the drums' place | nothing without a clock, a start or drums
+system_ | 608abe26 | a system message m of n bytes on input p | passed on to both outputs; ticks keep time; start, continue and stop move the drums when that is chosen | see tick() | others are only passed on
+midi_drums | a0b4a318 | drums_on 1 when they have just started | start or stop is sent when that is chosen | the outputs | nothing while a clock from outside rules
+whole | 544b3ce1 | a whole message m, 3 bytes there | on the knob channel controller 11 * block + knob moves that knob over its range; system messages see system_(); all others midi_rest() | see those | controllers without a knob are only passed on
+e_midi | c2925698 | n bytes at b as they came, in any pieces; port 0 or 1 | every whole message in them is carried out, running status and ticks in between understood; n | rx[port], see whole() | SysEx is left out; data without a status too
+e_usb | 9c811bdd | a whole message of USB MIDI | carried out | see whole() | one that begins without a status byte is left out

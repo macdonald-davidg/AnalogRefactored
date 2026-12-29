@@ -1,0 +1,2 @@
+# contracts of firmware/effects/fx/half.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+half_ | 98d91554 | a with room for a[2]; z three numbers | a sample through two all-passes | the memory at z | never

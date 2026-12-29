@@ -1,0 +1,36 @@
+# contracts of firmware/effects/sdk/net.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+cmax | 9e7fa3ef | nothing | the larger; the number when one is none | nothing | never
+cmin | ed91467b | nothing | the smaller; the number when one is none | nothing | never
+cexp2 | ded995a3 | nothing | 2 to the power a, held within -120 to 100 | nothing | never
+cexp2#2 | 067da045 | a below 126 | the same without the upper bound | nothing | nonsense above 126
+cexpn | b0f61b02 | x below 126 | 2 to the power x, quicker, as good as fexp2() | nothing | nonsense above 126
+cexp0 | f74ea62a | nothing | the same, held below 100, one copy for the rare places | nothing | never
+clog2 | c4dbd954 | x above 0 | log to the base 2 within 0.01 | nothing | no meaning for 0 or less
+clog2d | ace71473 | x above 0 | the same in double, to a float's accuracy | nothing | does not end for 0 or less
+climit | 33ad5e07 | as in circuit.h | w, or less far when that would shoot up the exponential | nothing | never
+net_begin | ec273ded | not while another netlist is being built: there is one W | an empty netlist of nn nodes; gt: twice the sampling rate per ms | W | never
+net_st | 398cef30 | nodes a, b, 0 the ground | the conductance g between them is counted in | G | never
+net_res | 2cccd7e1 | net_begin(); r in kOhm | a resistor between a and b | W.G | 0 or less: no such part
+net_rail | 8cec8d02 | a not the ground | a resistor from a to a supply of v volts | W.G, W.vr | 0 or less: no such part
+net_in | a3099662 | a not the ground | the sound, gain volts for 1, comes in at a, on top of dc | W | never
+net_cap | 3cd93cc0 | fewer than NET_M so far; v in uF | a capacitor | W: one state | v 0: no such part, its number is kept. The count is not checked here: kit.py sets NET_M
+net_short | ddead772 | v above 0: as a capacitor too large to matter | a and b are one for the sound, apart at rest | W.sh | v 0: no such part
+net_ind | a7bc2cc1 | v in kH | a coil | W: one state | as net_cap()
+net_port | d8006559 | fewer than NET_P so far | a place for a curved part between a and b; its number | W: one port | the count is not checked here
+net_put | fbe94def | k from net_port() | port k's current goes into node a, v times | W.inj | nothing for the ground
+net_bjt | 9e453849 | pol 1 NPN, -1 PNP | a transistor, both junctions | W: two ports | as net_port()
+net_dio | 249d42aa | ty CJ one diode, CA two back to back | it is there | W: one port | as net_port()
+net_jsat | 8c1f2ca0 | nothing | a field effect transistor that stays in saturation | W: one port | as net_port()
+net_opamp | ceb84c72 | node o free to be driven | an ideal op-amp | W: one node more | without feedback in the circuit there is no solution: the result is then 0
+net_gauss | 3962f07a | W.lu, W.rh hold the equations, nr right-hand sides | W.rh holds the solutions | W.lu, W.rh | a node nothing holds gets 0 instead of infinity
+net_at | 4ea9dd0d | after net_solve() | s times the voltage between a and b for right-hand side k | nothing | never
+net_solve | 27dbf084 | a whole netlist | solved for rest (0) or for the sound (1): what ports, input and capacitors do to every node | W.lu, W.rh | as net_gauss()
+net_offset | 568b8cf5 | c the ports; vb their voltages at rest, or 0 | their exponents and currents there | the ports at c | never
+net_turn | 4a7bc1b7 | net_finish() with the matrices as built kept in c | the circuit with its last two capacitors as resistors of g0, g1: for parts that light or sound moves | c's matrices | never for conductances above 0
+net_root | f2654dd8 | x 0 or more | its square root in double | nothing | no number for less than 0
+net_axes | d4831924 | W.S symmetric among the n states at at | those states are turned so that they no longer act on each other; W.F, W.H lead there and back | W.S, W.F, W.H | gives up after 30 rounds an axis: accuracy is less, the sound still right, as the way back fits
+net_into | 80f82ddf | W.m numbers at x, step apart | they are turned by M | the numbers at x | never
+net_modes | 54dfd17f | net_solve(1) | the whole circuit in states that act on each other as little as possible, so that a sample costs less | W.F, W.H, W.S, W.Z | groups that are not symmetric stay as they were
+net_sees | 94e262f5 | net_solve(1) | what the states do to the voltage from a to b, s times | the numbers at to | never
+net_finish | a74a49a4 | a whole netlist; full 1: from rest | the stage plays that circuit: working point found, matrices ready; its sound goes on when only knobs moved | c | nothing is done when the netlist is the same as before. When no working point is found it plays from the best guess
+net_step | 5f5bf1b6 | net_finish(); the audio interrupt | the next output sample | c->x, c->fails | after CSTUCK samples without a solution the circuit starts from rest

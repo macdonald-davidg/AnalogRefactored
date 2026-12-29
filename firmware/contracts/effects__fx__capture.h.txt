@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/capture.h: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+sum_of | 004b9896 | c->size is one of the two kinds' | the sum over everything behind the head | nothing | never
+whole | 25dd973a | nothing | 1 when c is a whole capture of ours | nothing | 0 otherwise: it is not played
+fetch | 17e9ca11 | the main loop, at ctl() | the ten places' captures in fast memory, only those that changed read anew | mine | a place that is no capture counts as empty
+A2OF | ad112dbe | fetch() | the A2 capture of voice v | nothing | 0 when it is none
+NET | 03b8d223 | fetch() | the network of voice v | nothing | one that lets the guitar through dry when there is none

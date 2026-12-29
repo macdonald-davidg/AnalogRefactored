@@ -1,0 +1,10 @@
+# contracts of firmware/effects/fx/pll.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+audio | 255f2581 | nothing | a volume pot's way, 0 to 1 | nothing | held at the ends
+ctl | cbccb5a7 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the phase locked harmonizer from rest, at these knobs without a glide | all of its memory | never
+far_ | c87de8f5 | x -2 to -1 | the outer part of what rounds an edge | nothing | never
+near_ | 177d7aad | x -1 to 0 | the inner part of it | nothing | never
+step | 6db1dc87 | a 0 to 1, where in the sample the edge lies | an edge of height j, rounded over four samples | the four numbers at r | never
+top_ | b93d0ec1 | i 1 to LAGS, the comparison at d around it | the highest place near i, on a parabola through three points, and its height in h | nothing but h | a flat or hollow place gives i itself; never more than one step away
+pitch | 6200c6d9 | d a finished comparison over all shifts | the pitch in turns per sample of 44.1 kHz | nothing | 0 when nothing repeats itself well enough (0.8), or too slowly (below 39 Hz)
+find | 764803d7 | the audio interrupt, once a block; buf 64 frames in pairs, thr the height a note must have | one block's share of the pitch finder; after every fifth block the pitch, and whether a note is on | its own memory; buf only read | nothing with a pitch: the last one stays; softer than half of thr: the note is over
+proc | 715e3804 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the phase locked harmonizer; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

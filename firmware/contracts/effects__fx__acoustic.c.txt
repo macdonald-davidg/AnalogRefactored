@@ -1,0 +1,7 @@
+# contracts of firmware/effects/fx/acoustic.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+wipe | 6b48cd15 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+branch | 1583dc3d | parts in kOhm, uF; c, r above 0 | the pot's branch as a one pole filter: gain and pole at q | the two numbers at q | never
+aim | 942fda94 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | e34e9228 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | see the function | all of its memory | never
+chain | ad96036f | m filters at k with their memories at z | the block of 64 went through them one after the other, in place | x, the memories at z | never
+proc | 459c7592 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 5 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

@@ -1,0 +1,15 @@
+# contracts of firmware/effects/fx/cab.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+take | 8c961078 | s 0 or 1; HEAD + TAIL samples at h | that response is ready to be played | A[s], B[s] | never; takes long: for a start or a change
+load | c5a0b7dc | s 0 or 1; q a cabinet of ours | as take() | room, A[s], B[s] | never
+rates | 0ba97349 | conv_init() | which bins of the fast and the slow transform belong together, and the filter between | quarter, LP, room | never
+plain | a16024f7 | 1024 samples of 24 bits at x | a plain impulse response in our form, as loud as ours | M (used as scratch), S.own | a silent one stays silent
+wipe | 0fd9d029 | nothing | the memory is silent, knobs and clocks stay | its own memory | never
+cab_of | 79b0f453 | nothing | which of our cabinets Cab B names | nothing | -1 for none or one that is not ours
+aim | a1987a7e | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+filters | 04d53e8b | p the live knobs; all 1: jump | cuts and resonance stand or move towards the knobs | S.res, S.lo, S.hi, S.k | never
+start | 7b854cfc | ctl() has loaded the cabinets | the cabinet as just switched on | ST, S, M, A[1], B[1] | never
+ctl | 7ba299a6 | the main loop, the sound faded out; params the block's 15 knobs, word: the address of the chosen cabinet's samples | the speaker cabinet from rest, at these knobs without a glide | all of its memory | never
+again | cd3fabd3 | n rows | the first four numbers of each row stand at off too, so that a ring can be read straight through | x | never
+down | 2fff6e32 | rates(); a transform at X | it at a quarter of the rate | D | never
+up | 9dbe8240 | rates() | the slow transform added to the fast one | Y | never
+proc | ce036491 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs; ctl() before | the block played through the speaker cabinet; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

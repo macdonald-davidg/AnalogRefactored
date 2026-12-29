@@ -1,0 +1,6 @@
+# contracts of firmware/effects/fx/harmtrem.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+aim | 21202bb2 | p the live knobs | what the block needs of them | the numbers at q | every knob is held within its range
+ctl | dc5b13a5 | the main loop, the sound faded out; params the block's 15 knobs, word: the length of a beat in ms | the tremolos from rest, at these knobs without a glide | all of its memory | never
+lfo | f4cbf695 | nothing | the wave of that mode at that angle, 0 to 1 | nothing | never
+row | 2a1c2c8d | t a table of 33 rows | gain and bend of a tube half at push x | the numbers at g, b | held at the table's ends
+proc | 17633b70 | the audio interrupt; buf 64 frames in pairs, params the 15 live knobs, beat the length of a beat in ms; ctl() before | the block played through the tremolos; knobs that moved are glided to | buf, its own memory | a state that is no number or beyond 10 to the 4 starts it anew; switched off it changes nothing and starts from rest when it comes on; another n than 64 does nothing

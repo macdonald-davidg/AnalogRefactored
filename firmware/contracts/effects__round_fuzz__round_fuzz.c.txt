@@ -1,0 +1,24 @@
+# contracts of firmware/effects/round_fuzz/round_fuzz.c: name | fingerprint | needs | gives | touches | fails      (contracts.py)
+popt | 4c3ae37d | v a mod knob | at 0 the version's part stays, else the knob's value, held in its range | the number at out | never
+pot | cafae7a2 | r in kOhm, 0 or more | r, never below the wiper's own resistance | nothing | never
+flog2 | 110af018 | x above 0 | log2(x) within 0.01 | nothing | wrong for 0 or less: not asked
+maxf | e43513c2 | nothing | the larger of the two, in one instruction | nothing | not a number loses
+minf | 2f27f51c | nothing | the smaller of the two, in one instruction | nothing | not a number loses
+ex | a0e5589f | nothing | 2 to the a | nothing | held from below at 2 to the -120
+far_off | 76148478 | a step of Newton that goes far | a step in the logarithm instead, so the exponential cannot run away | nothing | never
+limit | dd6441ef | u the old, w the new voltage of a junction | w, held where the step was too far, not above top | nothing | never
+still | 654d8d6d | a junction's step and place | 1 when it has settled or conducts nothing | nothing | never
+next | 14246b5a | i one of the junctions | a first guess for the next sample, on a line through the last two when line is 1 | S.u[i], S.w[i] | never
+solve | d5815524 | l the circuit's linear part, j its currents; S.u the first guess | the transistors' junctions balance with the circuit; how many steps it took | S.u, v | stops at maxit steps with the best there is; run() then deals with it
+solve_slow | 772205ce | as solve() | the same, kept out of the quick path | S.u, v | as solve()
+transistor | 195c270c | h the gain, leak in mA | the transistor's numbers | q | a leak below its least is held there
+bias_point | e5976d78 | the parts of the circuit | the voltages at rest, found by many small steps of the supply | S.u, S.ib0, S.ic0, S.w | never for the parts' ranges
+clear | 5f62709a | nothing | the filters between the two rates are silent | S.up, S.dn | never
+design | 278d9aa6 | p the live knobs, full 1: all from rest | the circuit's numbers from its parts; charges are kept when a knob moves | S | every knob is held within its range
+restart | 281a20b6 | params the live knobs | the two transistor fuzzes from rest | S | never
+ctl | dbdc51aa | the main loop, the sound faded out; params the block's 15 knobs, word is not used | the two transistor fuzzes from rest, at these knobs without a glide | all of its state | never
+again | 7403bdb8 | a sample that solve() did not settle | the same sample solved from the state at rest, with more steps; how many it took, 0: settled | S.u, v | still not settled: run() keeps the sample before
+run | 1d69e19b | n samples at the higher rate, volts | the circuit's output for them | x, the loop's states in S | a sample that does not settle is tried again from rest, then the last value stands
+run_pair | eeb510dd | as run() | run() for the versions with two transistors | x, S | as run()
+run_three | 12846fd5 | as run() | run() for the version with three stages | x, S | as run()
+proc | 2b60e0f9 | the audio interrupt; buf n (64) frames in pairs, params the 15 live knobs; ctl() before | the block played through the two transistor fuzzes; the filters or parts of a knob that moved are worked out anew | buf, S | a state that is no number or far too large starts anew; switched off it does nothing; its state stays; works for any n up to 64
